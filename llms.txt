@@ -1,20 +1,20 @@
 # HOODSCAN
 
-HOODSCAN is an NFT scanner, Top 30 board, owner directory, and holder chat for Robinhood Chain (chain ID 4663). A board ranks 30 leading NFT collections on Robinhood Chain, snapshot Dec 2026, ranked from trading and transfer activity research. A browser reads public RPC directly: eth_call for supply and balances, chunked eth_getLogs over Transfer events for activity and owner maps. A Discover scan matches a connected wallet against all 30 registry contracts. Holders chat wallet to wallet over XMTP V3, end to end encrypted, with an identity keyed by wallet address.
+HOODSCAN is a scanner, a registry of leading NFT collections, a directory of holders, and a medium for conversation between holders on Robinhood Chain (chain ID 4663). A registry holds leading NFT collections on Robinhood Chain, snapshot Dec 2026, ordered from research into trading and transfer activity. A browser reads public RPC directly: eth_call for supply and balances, chunked eth_getLogs over Transfer events for activity and registers of holders. A Discover reading matches a connected wallet against every registry contract. Holders converse wallet to wallet over XMTP V3, end to end encrypted, with an identity keyed by wallet address.
 
 Canonical domain: https://hoodscan.world
 Staging mirror: https://yusufsafary.github.io/hoodscan/
 
 ## Model
 
-- Without a HOODSCAN Pass, HOODSCAN is read-only: boards and directories stay public for everyone.
-- HOODSCAN Pass is a membership NFT, supply 1,111: SIGNAL 611, ECHO 333, PHANTOM 123, ZERO 44.
-- A Pass binds holdings across Top 30 into one membership and opens room chat by class width: SIGNAL 1 held collection, ECHO 3, PHANTOM 10, ZERO all 30 plus a founding member badge.
-- Every tracked collection holds one chat room, created automatically. A room needs a Pass plus a matching collection holding. Holdings recheck on every visit; sell a token or a Pass and matching access closes at once.
+- Without a HOODSCAN Pass, HOODSCAN is open for reading alone: boards and directories stay public for everyone.
+- HOODSCAN Pass is a membership NFT in an edition of 1,111: SIGNAL 611, ECHO 333, PHANTOM 123, ZERO 44.
+- A Pass binds holdings across tracked collections into one membership and opens room conversation by class width: SIGNAL one held collection, ECHO three, PHANTOM ten, ZERO every tracked collection, with a founding member badge.
+- Each tracked collection holds one room for conversation, constituted automatically. A room asks for a Pass together with a corresponding collection holding. Holdings are read again at every visit; sell a token or a Pass and corresponding access closes at once.
 - Pass mint status: Upcoming on OpenSea (SeaDrop). GTD is free for Mutant Lab holders. No Pass contract address exists yet.
-- No HOODSCAN token exists, and none is planned. Pass is a sole HOODSCAN asset.
+- No HOODSCAN token exists, and none is planned. Pass stands as a sole HOODSCAN asset.
 
-## Tracked collections (Top 30, all contracts verified on chain)
+## Tracked collections (registry; every contract verified on chain)
 
 1. StonkBrokers, 0x539cdd042c2f3d93ebc5be7dfff0c79f3b4fabf0, https://opensea.io/collection/stonkbrokers-434284142
 2. Chain Mancers, 0x797a2e030b7e49107c8f07bf0300ea9cae88ca57, https://opensea.io/collection/chain-mancers
@@ -49,20 +49,20 @@ Staging mirror: https://yusufsafary.github.io/hoodscan/
 
 ## Pages
 
-- Home: Top 30 board with live supply, streaming holder counts, latest-window activity; Discover wallet scan; Mutant Lab activity feed; Pass summary.
-- Collection: full owner directory for Mutant Lab with per-wallet token counts and IDs, built from a complete Transfer log pass; tracked cards for remaining board collections.
-- Chat: XMTP V3 DMs between wallet addresses; collection room model, Pass gating rules, sell-and-close rule, live activity feeds in rooms.
-- Pass: HOODSCAN Pass classes, supply, chat widths, membership rules, mint status (Upcoming on OpenSea, GTD for Mutant Lab holders).
+- Home: registry board with live supply, streaming holder counts, activity for a recent window; Discover wallet reading; Mutant Lab activity feed; Pass summary.
+- Collection: a full directory of Mutant Lab holders with per-wallet token counts and IDs, compiled from a complete Transfer log pass; registry cards for remaining tracked collections.
+- Chat: XMTP V3 DMs between wallet addresses; collection room model, Pass gating articles, a sell-and-close rule, live activity feeds in rooms.
+- Pass: HOODSCAN Pass classes, edition, chat widths, membership articles, mint status (Upcoming on OpenSea, GTD for Mutant Lab holders).
 - Tokenomics: Pass structure and a plain statement: no HOODSCAN token exists or is planned.
-- Whitepaper: scan engine, owner map, Top 30 board, Discover, messaging layer, Pass membership, risks.
-- Docs: how a board, Discover, directory scans, consent, rooms, and board selection work.
+- Whitepaper: scan engine, register of holders, registry of collections, Discover, messaging layer, Pass membership, risks.
+- Docs: how a board, Discover, directory censuses, consent, rooms, and admission to a registry proceed.
 - About, Terms of Use, Privacy Policy, Disclaimer: project and legal pages.
 
 ## Facts for agents
 
 - Chain: Robinhood Chain, ID 4663, RPC https://rpc.mainnet.chain.robinhood.com
-- RPC caps one eth_getLogs call at 10,000,000 blocks; HOODSCAN scans in windows and reports progress.
-- A registry contract enters only after on-chain verification: name, ERC-721 interface, live supply.
+- RPC caps one eth_getLogs call at 10,000,000 blocks; HOODSCAN reads in windows and reports progress.
+- A registry contract enters only after verification on chain: name, ERC-721 interface, live supply.
 - Chat needs a wallet signature for XMTP identity activation; signing costs no gas and moves no funds.
-- Discover reads balances through RPC calls; a wallet prompt rejection stops a scan with a plain status line.
+- Discover reads balances through RPC calls; a wallet prompt rejection halts a reading with a plain status line.
 - HOODSCAN is independent, with no affiliation to Robinhood Markets, Inc.
