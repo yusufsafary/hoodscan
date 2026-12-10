@@ -1,12 +1,12 @@
-/* HOODSCAN home: Top 30 board, live reads, holder scan queue,
-   Mutant Lab activity feed. Every number on this page comes from a
+/* HOODSCAN home: registry board, live readings, holder census queue,
+   Mutant Lab activity feed. Every figure on this page comes from a
    live RPC answer in a visitor browser. Nothing cached, nothing
-   invented: a cell shows dots while a read runs and a plain retry
+   invented: a cell shows dots while a reading runs and a plain retry
    note if RPC refuses. */
 (function () {
   var reg = (window.HOOD_REGISTRY || []).slice().sort(function (a, b) { return a.rank - b.rank; });
   var cardsEl = document.getElementById("cards");
-  var bodyEl = document.getElementById("top30-body");
+  var bodyEl = document.getElementById("board-body");
   var feedEl = document.getElementById("feed");
   var noteEl = document.getElementById("board-note");
   var fmt = function (n) { return n.toLocaleString("en-US"); };
@@ -119,7 +119,7 @@
   function scanStep() {
     var c = order.shift();
     if (!c) {
-      if (noteEl) noteEl.textContent = "Holder scans complete for all " + reg.length + " collections. Counts mirror chain state at scan time; reload for a fresh pass.";
+      if (noteEl) noteEl.textContent = "Holder censuses complete for every collection in a registry. Counts mirror chain state at census time; reload for a fresh pass.";
       return;
     }
     c._holdEl.textContent = "Scanning…";
@@ -132,7 +132,7 @@
       totalTransfers += res.transfers;
       if (bh) bh.textContent = fmt(totalHolders);
       if (bt) bt.textContent = fmt(totalTransfers);
-      if (noteEl) noteEl.textContent = "Holder scan " + doneCount + " of " + reg.length + " done (" + c.name + "). Counts fill in as full Transfer scans finish, one collection at a time.";
+      if (noteEl) noteEl.textContent = "Holder census " + doneCount + " of " + reg.length + " complete (" + c.name + "). Counts arrive as full Transfer censuses finish, one collection at a time.";
       scanStep();
     }).catch(function () {
       c._holdEl.textContent = "Retry on reload";
@@ -148,7 +148,7 @@
   if (live && feedEl) {
     HoodScan.latestActivity(live.contract, 12).then(function (rowsIn) {
       feedEl.innerHTML = "";
-      if (!rowsIn.length) { feedEl.innerHTML = '<p class="empty-note">No transfers found in a latest window.</p>'; return; }
+      if (!rowsIn.length) { feedEl.innerHTML = '<p class="empty-note">No transfers found in a recent window.</p>'; return; }
       rowsIn.forEach(function (r) {
         var d = document.createElement("div");
         d.className = "frow";
@@ -162,7 +162,7 @@
         feedEl.appendChild(d);
       });
     }).catch(function () {
-      feedEl.innerHTML = '<p class="empty-note">Chain read failed. Reload to retry a scan.</p>';
+      feedEl.innerHTML = '<p class="empty-note">Chain reading failed. Reload to attempt a census again.</p>';
     });
   }
 })();
