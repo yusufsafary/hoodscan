@@ -1,75 +1,168 @@
-/* HOODSCAN home: registry cards, live board, activity feed. */
+/* HOODSCAN home: Top 30 board, live reads, holder scan queue,
+   Mutant Lab activity feed. Every number on this page comes from a
+   live RPC answer in a visitor browser. Nothing cached, nothing
+   invented: a cell shows dots while a read runs and a plain retry
+   note if RPC refuses. */
 (function () {
-  var reg = window.HOOD_REGISTRY || [];
+  var reg = (window.HOOD_REGISTRY || []).slice().sort(function (a, b) { return a.rank - b.rank; });
   var cardsEl = document.getElementById("cards");
+  var bodyEl = document.getElementById("top30-body");
   var feedEl = document.getElementById("feed");
+  var noteEl = document.getElementById("board-note");
   var fmt = function (n) { return n.toLocaleString("en-US"); };
 
-  reg.forEach(function (c) {
+  /* hero stage: rank 1 to 3 as cards, lit by a radar sweep */
+  reg.slice(0, 3).forEach(function (c) {
     var art = document.createElement("article");
     art.className = "card";
-    var live = c.status === "live";
     art.innerHTML =
       '<div class="card-top"><div><h3></h3><p class="addr"></p></div>' +
-      '<span class="pill ' + (live ? "live" : "soon") + '">' + (live ? "LIVE" : "CONTRACT PENDING") + "</span></div>" +
+      '<span class="pill live">RANK ' + c.rank + "</span></div>" +
       '<p class="blurb"></p>' +
       '<div class="card-stats">' +
-      '<div class="stat"><b data-sup>···</b><span>' + (live ? "Supply, live" : "Planned supply") + "</span></div>" +
+      '<div class="stat"><b data-sup>···</b><span>Supply, live</span></div>' +
       '<div class="stat"><b data-hold>···</b><span>Holders</span></div></div>' +
-      '<a class="card-link"></a>';
+      '<a class="card-link" target="_blank" rel="noopener">View on OpenSea →</a>';
     art.querySelector("h3").textContent = c.name;
-    art.querySelector(".addr").textContent = c.contract || "Contract not deployed yet";
+    art.querySelector(".addr").textContent = HoodScan.short(c.contract);
     art.querySelector(".blurb").textContent = c.blurb;
-    var link = art.querySelector(".card-link");
-    if (live) { link.href = "collection"; link.textContent = "Open owner directory →"; }
-    else {
-      link.href = c.osUrl; link.target = "_blank"; link.rel = "noopener";
-      link.textContent = "Visit project →";
-      art.querySelector("[data-sup]").textContent = fmt(c.maxSupply);
-      art.querySelector("[data-hold]").textContent = "Soon";
-    }
+    art.querySelector(".card-link").href = c.osUrl;
     cardsEl.appendChild(art);
-    c._supEl = art.querySelector("[data-sup]");
-    c._holdEl = art.querySelector("[data-hold]");
+    c._cardSup = art.querySelector("[data-sup]");
+    c._cardHold = art.querySelector("[data-hold]");
   });
 
-  var live = reg.filter(function (c) { return c.status === "live" && c.contract; })[0];
-  if (!live) return;
-
-  HoodScan.totalSupply(live.contract).then(function (n) {
-    live._supEl.textContent = fmt(n);
-    var b = document.getElementById("b-supply");
-    if (b) b.textContent = fmt(n);
-  }).catch(function () {
-    live._supEl.textContent = "RPC busy";
+  /* board rows */
+  var rows = {};
+  reg.forEach(function (c) {
+    var tr = document.createElement("tr");
+    tr.innerHTML =
+      '<td class="num rank"></td>' +
+      '<td><span class="cname"></span><span class="caddr"></span></td>' +
+      '<td class="num" data-hold>···</td>' +
+      '<td class="num" data-sup>···</td>' +
+      '<td class="num" data-act>···</td>' +
+      '<td><span data-link></span></td>';
+    tr.children[0].textContent = c.rank;
+    tr.querySelector(".cname").textContent = c.name;
+    tr.querySelector(".caddr").textContent = HoodScan.short(c.contract);
+    var linkCell = tr.querySelector("[data-link]");
+    if (c.status === "live") {
+      var a = document.createElement("a");
+      a.className = "card-link";
+      a.href = "collection";
+      a.textContent = "Directory →";
+      linkCell.appendChild(a);
+    } else {
+      var o = document.createElement("a");
+      o.className = "card-link";
+      o.href = c.osUrl; o.target = "_blank"; o.rel = "noopener";
+      o.textContent = "OpenSea →";
+      linkCell.appendChild(o);
+    }
+    bodyEl.appendChild(tr);
+    c._supEl = tr.querySelector("[data-sup]");
+    c._holdEl = tr.querySelector("[data-hold]");
+    c._actEl = tr.querySelector("[data-act]");
+    rows[c.id] = tr;
   });
 
-  HoodScan.latestActivity(live.contract, 12).then(function (rows) {
-    feedEl.innerHTML = "";
-    if (!rows.length) { feedEl.innerHTML = '<p class="empty-note">No transfers found in a latest window.</p>'; return; }
-    rows.forEach(function (r) {
-      var d = document.createElement("div");
-      d.className = "frow";
-      d.innerHTML = '<span class="kind"></span><span class="route"></span><span class="blk-n"></span>';
-      var k = d.querySelector(".kind");
-      k.textContent = r.kind;
-      if (r.kind === "MINT") k.classList.add("mint");
-      d.querySelector(".route").textContent =
-        "Token #" + r.tokenId + " · " + (r.kind === "MINT" ? "minted to " + HoodScan.short(r.to) : HoodScan.short(r.from) + " → " + HoodScan.short(r.to));
-      d.querySelector(".blk-n").textContent = "blk " + fmt(r.block);
-      feedEl.appendChild(d);
+  var bc = document.getElementById("b-collections");
+  if (bc) bc.textContent = reg.length;
+
+  /* live supply for all 30, small parallel batches */
+  var queue = reg.slice();
+  function supplyStep() {
+    var batch = queue.splice(0, 5);
+    if (!batch.length) return;
+    batch.forEach(function (c) {
+      HoodScan.totalSupply(c.contract).then(function (n) {
+        c._supEl.textContent = fmt(n);
+        if (c._cardSup) c._cardSup.textContent = fmt(n);
+      }).catch(function () {
+        c._supEl.textContent = "RPC busy";
+        if (c._cardSup) c._cardSup.textContent = "RPC busy";
+      });
     });
-  }).catch(function () {
-    feedEl.innerHTML = '<p class="empty-note">Chain read failed. Reload to retry a scan.</p>';
-  });
+    setTimeout(supplyStep, 350);
+  }
+  supplyStep();
 
-  HoodScan.scanHolders(live.contract, null).then(function (res) {
-    live._holdEl.textContent = fmt(res.holders.length);
-    var bh = document.getElementById("b-holders");
-    var bt = document.getElementById("b-transfers");
-    if (bh) bh.textContent = fmt(res.holders.length);
-    if (bt) bt.textContent = fmt(res.transfers);
-  }).catch(function () {
-    live._holdEl.textContent = "Retry later";
+  /* latest-window activity per collection: transfer count + block */
+  var aq = reg.slice();
+  function actStep() {
+    var batch = aq.splice(0, 3);
+    if (!batch.length) return;
+    batch.forEach(function (c) {
+      HoodScan.windowActivity(c.contract).then(function (r) {
+        c._actEl.textContent = r.lastBlock === null
+          ? "Quiet window"
+          : fmt(r.count) + " transfers · blk " + fmt(r.lastBlock);
+      }).catch(function () {
+        c._actEl.textContent = "RPC busy";
+      });
+    });
+    setTimeout(actStep, 500);
+  }
+  actStep();
+
+  /* holder counts: full Transfer scans, one collection at a time.
+     Mutant Lab first as a live directory anchor, rank order after. */
+  var order = reg.slice().sort(function (a, b) {
+    if (a.status === "live") return -1;
+    if (b.status === "live") return 1;
+    return a.rank - b.rank;
   });
+  var doneCount = 0, totalHolders = 0, totalTransfers = 0;
+  var bh = document.getElementById("b-holders");
+  var bt = document.getElementById("b-transfers");
+  function scanStep() {
+    var c = order.shift();
+    if (!c) {
+      if (noteEl) noteEl.textContent = "Holder scans complete for all " + reg.length + " collections. Counts mirror chain state at scan time; reload for a fresh pass.";
+      return;
+    }
+    c._holdEl.textContent = "Scanning…";
+    if (c._cardHold) c._cardHold.textContent = "Scanning…";
+    HoodScan.scanHolders(c.contract, null).then(function (res) {
+      c._holdEl.textContent = fmt(res.holders.length);
+      if (c._cardHold) c._cardHold.textContent = fmt(res.holders.length);
+      doneCount++;
+      totalHolders += res.holders.length;
+      totalTransfers += res.transfers;
+      if (bh) bh.textContent = fmt(totalHolders);
+      if (bt) bt.textContent = fmt(totalTransfers);
+      if (noteEl) noteEl.textContent = "Holder scan " + doneCount + " of " + reg.length + " done (" + c.name + "). Counts fill in as full Transfer scans finish, one collection at a time.";
+      scanStep();
+    }).catch(function () {
+      c._holdEl.textContent = "Retry on reload";
+      if (c._cardHold) c._cardHold.textContent = "Retry";
+      doneCount++;
+      scanStep();
+    });
+  }
+  scanStep();
+
+  /* activity feed: Mutant Lab as a worked proof of a scan engine */
+  var live = reg.filter(function (c) { return c.status === "live"; })[0];
+  if (live && feedEl) {
+    HoodScan.latestActivity(live.contract, 12).then(function (rowsIn) {
+      feedEl.innerHTML = "";
+      if (!rowsIn.length) { feedEl.innerHTML = '<p class="empty-note">No transfers found in a latest window.</p>'; return; }
+      rowsIn.forEach(function (r) {
+        var d = document.createElement("div");
+        d.className = "frow";
+        d.innerHTML = '<span class="kind"></span><span class="route"></span><span class="blk-n"></span>';
+        var k = d.querySelector(".kind");
+        k.textContent = r.kind;
+        if (r.kind === "MINT") k.classList.add("mint");
+        d.querySelector(".route").textContent =
+          "Token #" + r.tokenId + " · " + (r.kind === "MINT" ? "minted to " + HoodScan.short(r.to) : HoodScan.short(r.from) + " → " + HoodScan.short(r.to));
+        d.querySelector(".blk-n").textContent = "blk " + fmt(r.block);
+        feedEl.appendChild(d);
+      });
+    }).catch(function () {
+      feedEl.innerHTML = '<p class="empty-note">Chain read failed. Reload to retry a scan.</p>';
+    });
+  }
 })();
