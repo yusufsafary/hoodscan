@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chat · HOODSCAN Holder Chat over XMTP</title>
-<meta name="description" content="Encrypted wallet to wallet chat with NFT holders on Robinhood Chain, powered by XMTP V3.">
+<title>Chat · HOODSCAN Conversation Between Holders, over XMTP</title>
+<meta name="description" content="Encrypted wallet-to-wallet conversation with NFT holders on Robinhood Chain, carried by XMTP V3.">
 <meta name="theme-color" content="#060f0a">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <header class="nav">
@@ -21,16 +21,16 @@
 </header>
 <main class="wrap">
   <div class="page-head">
-    <p class="eyebrow">HOLDER CHAT · XMTP V3</p>
-    <h1>Talk to any <em>holder</em>, wallet to wallet.</h1>
-    <p class="lede">Chats run over XMTP, an encrypted messaging network keyed by wallet address. A single signature activates an identity; messages never pass through a HOODSCAN server.</p>
+    <p class="eyebrow">HOLDER CONVERSATION · XMTP V3</p>
+    <h1>Address any <em>holder</em>, wallet to wallet.</h1>
+    <p class="lede">Conversation runs over XMTP, an encrypted messaging network addressed by wallet. One signature activates an identity; messages pass through no HOODSCAN server.</p>
   </div>
 
   <section class="blk" data-idx="CHAT" style="margin-top:34px">
     <div class="chat-grid">
       <div class="panel">
         <h3>Identity</h3>
-        <p>Connect a wallet holding an address on Robinhood Chain. XMTP asks for signatures to create or load an encrypted identity. Signatures cost no gas.</p>
+        <p>Connect a wallet holding an address on Robinhood Chain. XMTP requests signatures to create or load an encrypted identity. Signatures carry no gas cost.</p>
         <div class="status"><span class="dot" id="chat-dot"></span><span id="chat-status">Chat module loading…</span></div>
         <p class="mono" id="me-addr" style="font-size:12px;color:var(--faint)"></p>
         <div style="height:12px"></div>
@@ -44,7 +44,7 @@
       </div>
       <div class="panel">
         <h3 id="peer-label">No conversation open</h3>
-        <p>Pick a holder from a directory, or paste an address. A first message to a fresh address lands as a request until a recipient activates XMTP and accepts.</p>
+        <p>Choose a holder from a directory, or enter an address. A first message to a fresh address rests as a request until a recipient activates XMTP and accepts.</p>
         <div style="height:12px"></div>
         <div class="msgs" id="msgs"><p class="empty-note">Messages show here, end to end encrypted.</p></div>
         <div class="sendrow">
@@ -57,16 +57,16 @@
 
   <section class="blk rv" data-idx="ROOMS">
     <div class="sec-head"><h2>Collection rooms</h2><span class="tag">ONE ROOM PER COLLECTION · OPENS WITH PASS</span></div>
-    <p class="sec-sub">Every tracked collection gets one room, created automatically, no admin setup. A room opens to a wallet holding a token from a matching collection plus a HOODSCAN Pass, up to a class width: SIGNAL 1 collection, ECHO 3, PHANTOM 10, ZERO all 30. Rooms open as Pass launches; DM above stays open to any wallet today.</p>
+    <p class="sec-sub">Each tracked collection holds one room, constituted automatically, without administration. A room opens to a wallet holding a token of a corresponding collection together with a HOODSCAN Pass, up to class width: SIGNAL one collection, ECHO three, PHANTOM ten, ZERO every tracked collection. Rooms open as Pass launches; DM above remains open to any wallet today.</p>
     <div class="room-grid" id="room-grid"></div>
   </section>
 
   <section class="blk rv" data-idx="RULES">
-    <div class="sec-head"><h2>Room rules</h2><span class="tag">GATED BY HOLDINGS, CHECKED LIVE</span></div>
+    <div class="sec-head"><h2>Room articles</h2><span class="tag">GOVERNED BY HOLDINGS, READ LIVE</span></div>
     <div class="steps">
-      <div class="step"><p class="n">RULE 01</p><h3>Pass plus holding</h3><p>A room needs both keys: a Pass in a wallet and a token from a room collection in a same wallet. Either one alone opens nothing.</p></div>
-      <div class="step"><p class="n">RULE 02</p><h3>Sell, and a door closes</h3><p>Holdings recheck on every visit. Sell a collection token and a matching room closes at once; sell a Pass and all rooms close.</p></div>
-      <div class="step"><p class="n">RULE 03</p><h3>Activity lives in a room</h3><p>Mints, transfers, and sales for a room collection post into a room feed as events land on chain, so a quiet room still shows a pulse.</p></div>
+      <div class="step"><p class="n">ARTICLE 01</p><h3>Two keys</h3><p>A room asks for both keys: a Pass in a wallet and a token of a room collection in a same wallet. Either key alone opens nothing.</p></div>
+      <div class="step"><p class="n">ARTICLE 02</p><h3>Sale closes a door</h3><p>Holdings are read again at every visit. Sell a collection token and a corresponding room closes at once; sell a Pass and every room closes.</p></div>
+      <div class="step"><p class="n">ARTICLE 03</p><h3>Activity within a room</h3><p>Mints, transfers, and sales for a room collection enter a room feed as events land on chain, so even a quiet room shows a pulse.</p></div>
     </div>
   </section>
 </main>
@@ -75,7 +75,7 @@
   <div class="wrap foot">
     <div>
       <a class="brand" href="./"><img src="img/logo.svg" width="30" height="30" alt="HOODSCAN mark">HOODSCAN</a>
-      <p class="about">An NFT scanner, owner directory, and holder chat for Robinhood Chain.</p>
+      <p class="about">A registry and census of NFT holders on Robinhood Chain, with conversation between holders.</p>
     </div>
     <div>
       <h4>Project</h4>
@@ -99,7 +99,7 @@
     <div>
       <h4>Links</h4>
       <ul>
-        <li><a href="./#top30">Top 30 board</a></li>
+        <li><a href="./#board">Registry board</a></li>
         <li><a href="https://opensea.io/collection/mutant-lab-326912939" target="_blank" rel="noopener">Mutant Lab on OpenSea</a></li>
         <li><a href="pass">HOODSCAN Pass</a></li>
         <li><a href="docs">Docs</a></li>
@@ -112,9 +112,9 @@
     <span>Independent project. Not affiliated with Robinhood Markets, Inc.</span>
   </div>
 </footer>
-<script src="js/collections.js?v=2"></script>
+<script src="js/collections.js?v=3"></script>
 <script src="js/chat.js?v=1"></script>
-<script src="js/site.js?v=1"></script>
+<script src="js/site.js?v=2"></script>
 <script>
 (function () {
   var grid = document.getElementById("room-grid");
