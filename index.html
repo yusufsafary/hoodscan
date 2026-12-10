@@ -7,7 +7,7 @@
 <meta name="description" content="HOODSCAN keeps a registry of leading NFT collections on Robinhood Chain, compiles directories of holders from chain records, and opens conversation between holders over XMTP. A Pass, a membership NFT in four classes, governs room access.">
 <meta name="theme-color" content="#060f0a">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
 <header class="nav">
@@ -114,6 +114,32 @@
     <p class="sec-sub">Without a Pass, HOODSCAN remains open for reading alone: boards and directories stay public for everyone. A Pass binds holdings across tracked collections into one membership and opens room chat, width set by class: SIGNAL one held collection, ECHO three, PHANTOM ten, ZERO every tracked collection. An edition stands locked at 1,111. Mint opens on OpenSea, and Mutant Lab holders hold a free GTD claim.</p>
     <a class="btn" href="pass">Examine Pass classes</a>
   </section>
+  <section class="blk rv" data-idx="06 / DEMO" id="demo">
+    <div class="sec-head"><h2>Watch a room breathe</h2><span class="tag">DEMO · SAMPLE WALLETS · NO WALLET NEEDED</span></div>
+    <p class="sec-sub">A guided pass through HOODSCAN with sample wallets: Discover reads holdings, rooms unlock by Pass class, and holder conversation runs in a room. Figures and messages here are a demonstration, marked as such; live readings stay on a registry board above.</p>
+    <div class="demo-stage" id="demo-stage">
+      <div class="demo-bar">
+        <span class="demo-dot"></span><span class="demo-title">ROOM · STONKBROKERS</span>
+        <span class="demo-badge">DEMO</span>
+      </div>
+      <div class="demo-rooms" id="demo-rooms">
+        <button class="room-tab on" data-room="0">StonkBrokers</button>
+        <button class="room-tab" data-room="1">Cash Cats</button>
+        <button class="room-tab" data-room="2">Hooja</button>
+      </div>
+      <div class="demo-feed" id="demo-feed" aria-live="polite"></div>
+      <div class="demo-tour">
+        <div class="tour-steps" id="tour-steps">
+          <span data-step="0">Connect</span><span data-step="1">Discover</span><span data-step="2">Rooms unlock</span><span data-step="3">Converse</span>
+        </div>
+        <p class="tour-note" id="tour-note">Press run and follow a sample wallet from connection to conversation.</p>
+        <div class="demo-actions">
+          <button class="btn btn-lime" id="tour-run">Run guided demo</button>
+          <a class="btn" href="chat">Open real chat</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <nav class="bnav" aria-label="Mobile">
@@ -170,5 +196,19 @@
 <script src="js/site.js?v=2"></script>
 <script src="js/home.js?v=4"></script>
 <script src="js/discover.js?v=2"></script>
+<button class="demo-fab" id="demo-fab" aria-haspopup="dialog">Try demo</button>
+<div class="demo-panel" id="demo-panel" role="dialog" aria-label="HOODSCAN demo chat" hidden>
+  <div class="demo-panel-head">
+    <div><b>Demo room</b><span>Sample holders · answers on registry, Pass, mint</span></div>
+    <button class="demo-close" id="demo-close" aria-label="Close demo">×</button>
+  </div>
+  <div class="demo-panel-feed" id="demo-panel-feed"></div>
+  <div class="demo-panel-input">
+    <input id="demo-input" type="text" placeholder="Ask about Pass, mint, Discover…" autocomplete="off">
+    <button class="btn btn-lime" id="demo-send">Send</button>
+  </div>
+</div>
+
+<script src="js/demo.js?v=1"></script>
 </body>
 </html>
