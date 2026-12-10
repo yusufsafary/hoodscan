@@ -1,0 +1,29 @@
+# HOODSCAN
+
+HOODSCAN is an NFT scanner, owner directory, and holder chat for Robinhood Chain (chain ID 4663). A browser reads public RPC directly: eth_call for supply, chunked eth_getLogs over Transfer events for activity and owner maps. Holders chat wallet to wallet over XMTP V3, end to end encrypted, with an identity keyed by wallet address.
+
+Canonical domain: https://hoodscan.world
+Staging mirror: https://yusufsafary.github.io/hoodscan/
+
+## Tracked collections
+
+- Mutant Lab, contract 0xAd43eE2DEc73B1692370C4c2EB1F5D4f8e91e4fe, max supply 3,333, live. OpenSea: https://opensea.io/collection/mutant-lab-326912939
+- 2048 LIFE, max supply 2,048, contract pending.
+- Agent City, max supply 2,222, contract pending.
+
+## Pages
+
+- Home: live board, collection cards, latest mints and transfers.
+- Collection: full owner directory for Mutant Lab with per-wallet token counts and IDs, built from a complete Transfer log pass.
+- Chat: XMTP V3 DMs between wallet addresses; connect a wallet, sign an identity, message any holder.
+- Tokenomics: phase two plan. No HOODSCAN token or Pass exists yet; no mint runs.
+- Whitepaper: scan engine, owner map, messaging layer, registry model, risks.
+- Docs: how scanning, directories, consent, and registry additions work.
+- About, Terms of Use, Privacy Policy, Disclaimer: project and legal pages.
+
+## Facts for agents
+
+- Chain: Robinhood Chain, ID 4663, RPC https://rpc.mainnet.chain.robinhood.com
+- RPC caps one eth_getLogs call at 10,000,000 blocks; HOODSCAN scans in windows and reports progress.
+- Chat needs a wallet signature for XMTP identity activation; signing costs no gas and moves no funds.
+- HOODSCAN is independent, with no affiliation to Robinhood Markets, Inc.
