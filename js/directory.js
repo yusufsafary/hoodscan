@@ -1,29 +1,37 @@
-/* HOODSCAN directory: full holder scan with honest progress. */
+/* HOODSCAN directory: full holder scan with honest progress for a
+   live collection (Mutant Lab), plus tracked board cards below. */
 (function () {
-  var reg = window.HOOD_REGISTRY || [];
+  var reg = (window.HOOD_REGISTRY || []).slice().sort(function (a, b) { return a.rank - b.rank; });
   var live = reg.filter(function (c) { return c.status === "live" && c.contract; })[0];
   var fmt = function (n) { return n.toLocaleString("en-US"); };
   var bar = document.getElementById("scan-bar");
   var line = document.getElementById("scan-line");
   var body = document.getElementById("dir-body");
 
-  /* pending collection cards */
+  /* tracked board cards: every other Top 30 collection */
   var pc = document.getElementById("pending-cards");
-  reg.filter(function (c) { return c.status !== "live"; }).forEach(function (c) {
-    var art = document.createElement("article");
-    art.className = "card";
-    art.innerHTML =
-      '<div class="card-top"><div><h3></h3><p class="addr">Contract not deployed yet</p></div>' +
-      '<span class="pill soon">CONTRACT PENDING</span></div>' +
-      '<p class="blurb"></p>' +
-      '<div class="card-stats"><div class="stat"><b>' + fmt(c.maxSupply) + '</b><span>Planned supply</span></div>' +
-      '<div class="stat"><b>Soon</b><span>Holders</span></div></div>' +
-      '<a class="card-link" target="_blank" rel="noopener">Visit project →</a>';
-    art.querySelector("h3").textContent = c.name;
-    art.querySelector(".blurb").textContent = c.blurb;
-    art.querySelector(".card-link").href = c.osUrl;
-    pc.appendChild(art);
-  });
+  if (pc) {
+    reg.filter(function (c) { return c.status !== "live"; }).forEach(function (c) {
+      var art = document.createElement("article");
+      art.className = "card";
+      art.innerHTML =
+        '<div class="card-top"><div><h3></h3><p class="addr"></p></div>' +
+        '<span class="pill soon">RANK ' + c.rank + '</span></div>' +
+        '<p class="blurb"></p>' +
+        '<div class="card-stats"><div class="stat"><b data-sup>···</b><span>Supply, live</span></div>' +
+        '<div class="stat"><b>Board</b><span>Directory rolls out</span></div></div>' +
+        '<a class="card-link" target="_blank" rel="noopener">View on OpenSea →</a>';
+      art.querySelector("h3").textContent = c.name;
+      art.querySelector(".addr").textContent = c.contract;
+      art.querySelector(".blurb").textContent = c.blurb;
+      art.querySelector(".card-link").href = c.osUrl;
+      pc.appendChild(art);
+      var supEl = art.querySelector("[data-sup]");
+      HoodScan.totalSupply(c.contract).then(function (n) {
+        supEl.textContent = fmt(n);
+      }).catch(function () { supEl.textContent = "RPC busy"; });
+    });
+  }
 
   if (!live) return;
 
