@@ -73,36 +73,38 @@
   /* live supply for all 30, small parallel batches */
   var queue = reg.slice();
   function supplyStep() {
-    var batch = queue.splice(0, 5);
+    var batch = queue.splice(0, 3);
     if (!batch.length) return;
     batch.forEach(function (c) {
       HoodScan.totalSupply(c.contract).then(function (n) {
+        c._supply = n;
         c._supEl.textContent = fmt(n);
         if (c._cardSup) c._cardSup.textContent = fmt(n);
       }).catch(function () {
-        c._supEl.textContent = "RPC busy";
-        if (c._cardSup) c._cardSup.textContent = "RPC busy";
+        c._supEl.textContent = "—";
+        if (c._cardSup) c._cardSup.textContent = "—";
       });
     });
-    setTimeout(supplyStep, 350);
+    setTimeout(supplyStep, 250);
   }
   supplyStep();
 
   /* latest-window activity per collection: transfer count + block */
   var aq = reg.slice();
   function actStep() {
-    var batch = aq.splice(0, 3);
+    var batch = aq.splice(0, 2);
     if (!batch.length) return;
     batch.forEach(function (c) {
       HoodScan.windowActivity(c.contract).then(function (r) {
+        c._activity = r.count;
         c._actEl.textContent = r.lastBlock === null
           ? "Quiet window"
           : fmt(r.count) + " transfers · blk " + fmt(r.lastBlock);
       }).catch(function () {
-        c._actEl.textContent = "RPC busy";
+        c._actEl.textContent = "—";
       });
     });
-    setTimeout(actStep, 500);
+    setTimeout(actStep, 400);
   }
   actStep();
 
@@ -122,9 +124,30 @@
       if (noteEl) noteEl.textContent = "Holder censuses complete for every collection in a registry. Counts mirror chain state at census time; reload for a fresh pass.";
       return;
     }
-    c._holdEl.textContent = "Scanning…";
-    if (c._cardHold) c._cardHold.textContent = "Scanning…";
+    var cached = HoodScan.cachedCensus(c.contract);
+    if (cached && cached.fresh) {
+      c._holders = cached.holders;
+      c._holdEl.textContent = fmt(cached.holders);
+      if (c._cardHold) c._cardHold.textContent = fmt(cached.holders);
+      doneCount++;
+      totalHolders += cached.holders;
+      totalTransfers += cached.transfers;
+      if (bh) bh.textContent = fmt(totalHolders);
+      if (bt) bt.textContent = fmt(totalTransfers);
+      scanStep();
+      return;
+    }
+    if (cached) {
+      c._holders = cached.holders;
+      c._holdEl.textContent = fmt(cached.holders);
+      if (c._cardHold) c._cardHold.textContent = fmt(cached.holders);
+    } else {
+      c._holdEl.textContent = "Scanning…";
+      if (c._cardHold) c._cardHold.textContent = "Scanning…";
+    }
     HoodScan.scanHolders(c.contract, null).then(function (res) {
+      c._holders = res.holders.length;
+      HoodScan.storeCensus(c.contract, res.holders.length, res.transfers);
       c._holdEl.textContent = fmt(res.holders.length);
       if (c._cardHold) c._cardHold.textContent = fmt(res.holders.length);
       doneCount++;
@@ -135,13 +158,44 @@
       if (noteEl) noteEl.textContent = "Holder census " + doneCount + " of " + reg.length + " complete (" + c.name + "). Counts arrive as full Transfer censuses finish, one collection at a time.";
       scanStep();
     }).catch(function () {
-      c._holdEl.textContent = "Retry on reload";
-      if (c._cardHold) c._cardHold.textContent = "Retry";
+      if (!cached) {
+        c._holdEl.textContent = "—";
+        if (c._cardHold) c._cardHold.textContent = "—";
+      }
       doneCount++;
       scanStep();
     });
   }
   scanStep();
+
+  /* board tools: search filter and sorting by live readings */
+  var searchEl = document.getElementById("board-search");
+  function applyFilter() {
+    var q = (searchEl && searchEl.value || "").trim().toLowerCase();
+    reg.forEach(function (c) {
+      var hit = !q || c.name.toLowerCase().indexOf(q) >= 0 || c.contract.toLowerCase().indexOf(q) >= 0;
+      rows[c.id].style.display = hit ? "" : "none";
+    });
+  }
+  if (searchEl) searchEl.addEventListener("input", applyFilter);
+  var chips = document.querySelectorAll(".sort-chips .chip");
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (x) { x.classList.remove("on"); });
+      chip.classList.add("on");
+      var key = chip.getAttribute("data-sort");
+      var sorted = reg.slice().sort(function (a, b) {
+        if (key === "rank") return a.rank - b.rank;
+        var va = key === "holders" ? a._holders : key === "supply" ? a._supply : a._activity;
+        var vb = key === "holders" ? b._holders : key === "supply" ? b._supply : b._activity;
+        if (va == null && vb == null) return a.rank - b.rank;
+        if (va == null) return 1;
+        if (vb == null) return -1;
+        return vb - va;
+      });
+      sorted.forEach(function (c) { bodyEl.appendChild(rows[c.id]); });
+    });
+  });
 
   /* activity feed: Mutant Lab as a worked proof of a scan engine */
   var live = reg.filter(function (c) { return c.status === "live"; })[0];
