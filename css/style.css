@@ -305,3 +305,26 @@ td.rank{font-weight:700;color:var(--lime)}
   .card{padding:20px}
   .blk{padding:44px 0}
 }
+
+/* front page sections, mobile first refinement */
+@media(max-width:640px){
+  .wrap{padding:0 18px}
+  .foot{padding:40px 18px 26px}
+  .foot-base{padding:16px 18px 24px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:6px}
+  .sec-head .tag{font-size:10px;letter-spacing:.16em}
+  .blk:before{font-size:10px}
+  .board .cell{padding:16px}
+  .board .cell b{font-size:24px}
+  .board .cell span{font-size:10px;letter-spacing:.12em;line-height:1.5}
+  .card-stats{gap:14px}
+  .stat b{font-size:20px}
+  #disc-btn,.blk .btn{width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center}
+  .status{font-size:11.5px}
+  .frow{grid-template-columns:58px 1fr;row-gap:3px}
+  .frow .blk-n{grid-column:2}
+  .steps{gap:12px}
+  .step{padding:20px}
+  .board-note{font-size:11.5px;line-height:1.6}
+  .disc-panel{padding:18px}
+}
