@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" role="img" aria-label="HOODSCAN mark">
+  <rect x="1.5" y="1.5" width="41" height="41" rx="10" fill="#0a1710" stroke="#c8ff1e" stroke-width="2"/>
+  <path d="M22 22 L22 8 A14 14 0 0 1 31.9 12.1 Z" fill="#c8ff1e" opacity="0.9"/>
+  <circle cx="22" cy="22" r="12.5" fill="none" stroke="#e8e4d2" stroke-width="1.4" opacity="0.55"/>
+  <circle cx="22" cy="22" r="6.5" fill="none" stroke="#e8e4d2" stroke-width="1.4" opacity="0.35"/>
+  <circle cx="27.5" cy="16.5" r="2.4" fill="#c8ff1e"/>
+  <circle cx="22" cy="22" r="2" fill="#e8e4d2"/>
+</svg>
