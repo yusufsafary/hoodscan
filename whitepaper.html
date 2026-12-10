@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Whitepaper · HOODSCAN</title>
-<meta name="description" content="HOODSCAN whitepaper: scan engine, owner map, XMTP messaging layer, registry model, phase two.">
+<meta name="description" content="HOODSCAN whitepaper: scan engine, owner map, Top 30 board, Discover, XMTP messaging layer, Pass membership model, risks.">
 <meta name="theme-color" content="#060f0a">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="./"><img src="img/logo.svg" width="34" height="34" alt="HOODSCAN mark">HOODSCAN<small>SCAN</small></a>
-    <nav class="nav-links"><a href="./">Home</a><a href="collection">Collection</a><a href="chat">Chat</a><a href="tokenomics">Tokenomics</a><a href="docs">Docs</a></nav>
+    <nav class="nav-links"><a href="./">Home</a><a href="collection">Collection</a><a href="chat">Chat</a><a href="pass">Pass</a><a href="tokenomics">Tokenomics</a><a href="docs">Docs</a></nav>
     <a class="btn" href="chat">Connect wallet</a>
     <button class="burger" aria-label="Menu">☰</button>
   </div>
-  <nav class="mmenu"><a href="./">Home</a><a href="collection">Collection</a><a href="chat">Chat</a><a href="tokenomics">Tokenomics</a><a href="docs">Docs</a><a href="whitepaper" class="on">Whitepaper</a><a href="about">About</a></nav>
+  <nav class="mmenu"><a href="./">Home</a><a href="collection">Collection</a><a href="chat">Chat</a><a href="pass">Pass</a><a href="tokenomics">Tokenomics</a><a href="docs">Docs</a><a href="whitepaper" class="on">Whitepaper</a><a href="about">About</a></nav>
 </header>
 <main class="wrap">
   <div class="page-head">
@@ -36,11 +36,13 @@
       <p>Every Transfer folds into balances: mints add, burns remove, moves shift a token between wallets. An owner map ranks wallets by bag size and lists token IDs per wallet. Any visitor can re-run a scan and land on identical numbers, because inputs sit on chain for anyone to read.</p>
       <h2>4. Messaging layer</h2>
       <p>XMTP V3 supplies messaging. An identity binds to a wallet address and unlocks with signatures, no gas, no custody. Messages encrypt end to end and travel over XMTP network, not HOODSCAN servers. A holder directory plus XMTP turns a static holder list into a reachable community: buyers can ask, sellers can answer, collaborators can coordinate.</p>
-      <h2>5. Registry model</h2>
-      <p>Collections join through a small registry: name, contract address, supply cap, a marketplace link. A collection without a deployed contract shows as pending, with no invented address. Mutant Lab anchors a registry today; 2048 LIFE and Agent City wait on contracts.</p>
-      <h2>6. Phase two</h2>
-      <p>A HOODSCAN Pass NFT and a token follow in phase two, scoped on a Tokenomics page. Phase two opens only after scanning and chat prove useful, and any contract address publishes on this site before any opening.</p>
-      <h2>7. Risks</h2>
+      <h2>5. Top 30 board</h2>
+      <p>HOODSCAN tracks 30 leading NFT collections on Robinhood Chain in one registry: name, contract address, a marketplace link. Ranks follow trading and transfer activity research, snapshot Dec 2026. A contract joins only after on-chain verification: name, ERC-721 interface, a live supply read. No verified address, no board seat, and no invented figures anywhere on this site. Mutant Lab carries a full live directory today as proof a scan engine works end to end; directories for remaining board collections roll out in rank order.</p>
+      <h2>6. Discover</h2>
+      <p>Discover closes a loop between a board and a wallet. A visitor connects a wallet, and a browser scans balances across all 30 registry contracts through public RPC. An answer is a match list: which tracked collections a wallet holds, and how many. No account, no form, no custody; a scan reads public balances only.</p>
+      <h2>7. Pass membership</h2>
+      <p>HOODSCAN Pass is a membership NFT, supply 1,111 across four classes: SIGNAL 611, ECHO 333, PHANTOM 123, ZERO 44. A model is binding, not decorative: without a Pass, HOODSCAN stays read-only, while boards and directories stay public. With a Pass, room chat opens for collections a wallet holds, width set by class: 1, 3, 10, or all 30 collections, with ZERO adding a founding member badge. Each collection holds one room, created automatically. Holdings recheck on every visit, so selling a collection token or a Pass closes matching access at once. Mints, transfers, and sales post into room feeds as chain events land. No fungible token exists or is planned; Pass is a sole HOODSCAN asset. Mint runs on OpenSea through SeaDrop, status Upcoming, with a free GTD claim for Mutant Lab holders.</p>
+      <h2>8. Risks</h2>
       <ul>
         <li>Public RPC can rate-limit or lag; scans show progress and fail loudly rather than guessing.</li>
         <li>XMTP reachability needs a recipient who activated an identity once; a first contact can sit as a request until then.</li>
@@ -62,6 +64,7 @@
       <ul>
         <li><a href="collection">Collection</a></li>
         <li><a href="chat">Chat</a></li>
+        <li><a href="pass">Pass</a></li>
         <li><a href="tokenomics">Tokenomics</a></li>
         <li><a href="whitepaper">Whitepaper</a></li>
       </ul>
@@ -78,9 +81,9 @@
     <div>
       <h4>Links</h4>
       <ul>
+        <li><a href="./#top30">Top 30 board</a></li>
         <li><a href="https://opensea.io/collection/mutant-lab-326912939" target="_blank" rel="noopener">Mutant Lab on OpenSea</a></li>
-        <li><a href="https://2048.life" target="_blank" rel="noopener">2048 LIFE</a></li>
-        <li><a href="https://agentcity.uk" target="_blank" rel="noopener">Agent City</a></li>
+        <li><a href="pass">HOODSCAN Pass</a></li>
         <li><a href="docs">Docs</a></li>
       </ul>
     </div>
