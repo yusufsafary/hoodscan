@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Collection · HOODSCAN Owner Directory for Mutant Lab</title>
-<meta name="description" content="Live owner directory for Mutant Lab on Robinhood Chain, built from Transfer logs. Chat any holder through XMTP.">
+<title>Collection · HOODSCAN Directory of Mutant Lab Holders</title>
+<meta name="description" content="A live directory of Mutant Lab holders on Robinhood Chain, compiled from Transfer logs. Address any holder through XMTP.">
 <meta name="theme-color" content="#060f0a">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <header class="nav">
@@ -30,20 +30,20 @@
     <a href="chat">Chat</a>
     <a href="pass">Pass</a>
     <a href="tokenomics">Tokenomics</a>
-    <a href="whitepaper">Whitepaper</a>
     <a href="docs">Docs</a>
+    <a href="whitepaper">Whitepaper</a>
     <a href="about">About</a>
   </nav>
 </header>
 
 <main class="wrap">
   <div class="page-head">
-    <p class="eyebrow">OWNER DIRECTORY · MUTANT LAB</p>
-    <h1>Who holds <em>Mutant Lab</em>, mapped live.</h1>
-    <p class="lede">A full pass over Transfer logs rebuilds an owner map in your browser. Rows appear once a scan completes; a Chat button opens an XMTP DM with any holder.</p>
+    <p class="eyebrow">DIRECTORY OF HOLDERS · MUTANT LAB</p>
+    <h1>Who holds <em>Mutant Lab</em>, entered live.</h1>
+    <p class="lede">A full pass over Transfer logs compiles a register of holders in a visitor browser. Rows appear once a census completes; a Chat control opens an XMTP conversation with any holder.</p>
   </div>
 
-  <section class="blk" data-idx="SCAN / PROGRESS" style="margin-top:34px">
+  <section class="blk" data-idx="CENSUS / PROGRESS" style="margin-top:34px">
     <div class="board" role="status">
       <div class="cell"><b id="d-supply">···</b><span>Total supply, live</span></div>
       <div class="cell"><b id="d-holders">···</b><span>Holders found</span></div>
@@ -52,25 +52,25 @@
     </div>
     <div style="height:16px"></div>
     <div class="progress"><i id="scan-bar"></i></div>
-    <p class="scanline" id="scan-line">Scan starting…</p>
+    <p class="scanline" id="scan-line">Census beginning…</p>
   </section>
 
   <section class="blk rv" data-idx="DIRECTORY">
-    <div class="sec-head"><h2>Holders</h2><span class="tag">SORTED BY BAG SIZE</span></div>
-    <p class="sec-sub" id="dir-note">Waiting for a scan to finish. A partial map never ships: rows below count only once every block window answers.</p>
+    <div class="sec-head"><h2>Holders</h2><span class="tag">ORDERED BY HOLDINGS</span></div>
+    <p class="sec-sub" id="dir-note">Awaiting a completed census. A partial register is never published: rows below count only once every block window has answered.</p>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>#</th><th>Wallet</th><th>Tokens</th><th>Token IDs</th><th>Talk</th></tr></thead>
         <tbody id="dir-body">
-          <tr><td colspan="5" class="mono" style="color:var(--faint);font-size:12.5px">Scanning…</td></tr>
+          <tr><td colspan="5" class="mono" style="color:var(--faint);font-size:12.5px">Reading…</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <section class="blk rv" data-idx="BOARD">
-    <div class="sec-head"><h2>Tracked on a Top 30 board</h2><span class="tag">DIRECTORIES ROLL OUT IN RANK ORDER</span></div>
-    <p class="sec-sub">Mutant Lab runs a full live directory today as proof a scan engine works end to end. Every other board collection is tracked with a verified contract and a live supply read; full directories roll out in rank order.</p>
+  <section class="blk rv" data-idx="REGISTRY">
+    <div class="sec-head"><h2>Entered in a registry</h2><span class="tag">DIRECTORIES FOLLOW IN RANK ORDER</span></div>
+    <p class="sec-sub">Mutant Lab carries a full live directory today, as evidence of a scan engine working end to end. Every other collection in a registry is tracked under a verified contract with a live supply reading; full directories follow in rank order.</p>
     <div class="cards" id="pending-cards"></div>
   </section>
 </main>
@@ -79,7 +79,7 @@
   <div class="wrap foot">
     <div>
       <a class="brand" href="./"><img src="img/logo.svg" width="30" height="30" alt="HOODSCAN mark">HOODSCAN</a>
-      <p class="about">An NFT scanner, owner directory, and holder chat for Robinhood Chain.</p>
+      <p class="about">A registry and census of NFT holders on Robinhood Chain, with conversation between holders.</p>
     </div>
     <div>
       <h4>Project</h4>
@@ -103,7 +103,7 @@
     <div>
       <h4>Links</h4>
       <ul>
-        <li><a href="./#top30">Top 30 board</a></li>
+        <li><a href="./#board">Registry board</a></li>
         <li><a href="https://opensea.io/collection/mutant-lab-326912939" target="_blank" rel="noopener">Mutant Lab on OpenSea</a></li>
         <li><a href="pass">HOODSCAN Pass</a></li>
         <li><a href="docs">Docs</a></li>
@@ -117,9 +117,9 @@
   </div>
 </footer>
 
-<script src="js/collections.js?v=2"></script>
+<script src="js/collections.js?v=3"></script>
 <script src="js/scanner.js?v=2"></script>
-<script src="js/site.js?v=1"></script>
-<script src="js/directory.js?v=2"></script>
+<script src="js/site.js?v=2"></script>
+<script src="js/directory.js?v=3"></script>
 </body>
 </html>
