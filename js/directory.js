@@ -1,5 +1,5 @@
-/* HOODSCAN directory: full holder scan with honest progress for a
-   live collection (Mutant Lab), plus tracked board cards below. */
+/* HOODSCAN directory: a full census of holders with honest progress
+   for a live collection (Mutant Lab), plus registry cards below. */
 (function () {
   var reg = (window.HOOD_REGISTRY || []).slice().sort(function (a, b) { return a.rank - b.rank; });
   var live = reg.filter(function (c) { return c.status === "live" && c.contract; })[0];
@@ -8,7 +8,7 @@
   var line = document.getElementById("scan-line");
   var body = document.getElementById("dir-body");
 
-  /* tracked board cards: every other Top 30 collection */
+  /* registry cards: every remaining tracked collection */
   var pc = document.getElementById("pending-cards");
   if (pc) {
     reg.filter(function (c) { return c.status !== "live"; }).forEach(function (c) {
@@ -19,7 +19,7 @@
         '<span class="pill soon">RANK ' + c.rank + '</span></div>' +
         '<p class="blurb"></p>' +
         '<div class="card-stats"><div class="stat"><b data-sup>···</b><span>Supply, live</span></div>' +
-        '<div class="stat"><b>Board</b><span>Directory rolls out</span></div></div>' +
+        '<div class="stat"><b>Registry</b><span>Directory in preparation</span></div></div>' +
         '<a class="card-link" target="_blank" rel="noopener">View on OpenSea →</a>';
       art.querySelector("h3").textContent = c.name;
       art.querySelector(".addr").textContent = c.contract;
@@ -42,17 +42,17 @@
   HoodScan.scanHolders(live.contract, function (done, total, logs) {
     var pct = Math.round(done / total * 100);
     if (bar) bar.style.width = pct + "%";
-    if (line) line.textContent = "Window " + done + " of " + total + " · " + fmt(logs) + " transfers found · scanning…";
+    if (line) line.textContent = "Window " + done + " of " + total + " · " + fmt(logs) + " transfers found · reading…";
     var dt = document.getElementById("d-transfers");
     if (dt) dt.textContent = fmt(logs);
   }).then(function (res) {
     if (bar) bar.style.width = "100%";
-    if (line) line.textContent = "Scan complete · " + fmt(res.transfers) + " transfers folded into an owner map.";
+    if (line) line.textContent = "Census complete · " + fmt(res.transfers) + " transfers folded into a register of holders.";
     document.getElementById("d-holders").textContent = fmt(res.holders.length);
     document.getElementById("d-transfers").textContent = fmt(res.transfers);
     document.getElementById("d-head").textContent = fmt(res.head);
     document.getElementById("dir-note").textContent =
-      "Scan complete. " + fmt(res.holders.length) + " wallets hold Mutant Lab right now, ranked by bag size.";
+      "Census complete. " + fmt(res.holders.length) + " wallets hold Mutant Lab at present, ordered by holdings.";
     body.innerHTML = "";
     res.holders.forEach(function (h, i) {
       var tr = document.createElement("tr");
@@ -72,7 +72,7 @@
       body.appendChild(tr);
     });
   }).catch(function (err) {
-    if (line) line.textContent = "Scan interrupted: " + (err && err.message ? err.message : "RPC error") + ". Reload to run a full pass again.";
-    body.innerHTML = '<tr><td colspan="5" class="mono" style="color:var(--faint);font-size:12.5px">No directory shown: an incomplete map would mislead.</td></tr>';
+    if (line) line.textContent = "Census interrupted: " + (err && err.message ? err.message : "RPC error") + ". Reload to run a full pass again.";
+    body.innerHTML = '<tr><td colspan="5" class="mono" style="color:var(--faint);font-size:12.5px">No directory shown: an incomplete register would mislead.</td></tr>';
   });
 })();
