@@ -9,15 +9,50 @@
   var CHUNK = 10000000;
   var idc = 1;
 
-  function rpc(method, params) {
+  /* Gentle queue: at most two calls in flight, retries with backoff.
+     A public RPC rate-limits bursts; pacing keeps readings flowing
+     instead of failing as busy. */
+  var inFlight = 0, waiters = [];
+  function acquire() {
+    return new Promise(function (res) {
+      if (inFlight < 2) { inFlight++; res(); }
+      else waiters.push(res);
+    });
+  }
+  function release() {
+    var next = waiters.shift();
+    if (next) next(); else inFlight--;
+  }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function rpcOnce(method, params) {
     return fetch(RPC, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ jsonrpc: "2.0", id: idc++, method: method, params: params })
-    }).then(function (r) { return r.json(); }).then(function (j) {
+    }).then(function (r) {
+      if (r.status === 429 || r.status >= 500) throw new Error("RPC " + r.status);
+      return r.json();
+    }).then(function (j) {
       if (j.error) throw new Error(j.error.message || "RPC error");
       return j.result;
     });
+  }
+
+  function rpc(method, params) {
+    var delays = [700, 1800, 4000];
+    function attempt(i) {
+      return acquire().then(function () {
+        return rpcOnce(method, params).then(function (v) {
+          release(); return v;
+        }, function (e) {
+          release();
+          if (i < delays.length) return sleep(delays[i]).then(function () { return attempt(i + 1); });
+          throw e;
+        });
+      });
+    }
+    return attempt(0);
   }
 
   function totalSupply(address) {
@@ -35,7 +70,7 @@
      Fast board signal; a full holder scan stays a separate pass. */
   function windowActivity(address) {
     return blockNumber().then(function (head) {
-      var from = Math.max(0, head - CHUNK + 1);
+      var from = Math.max(0, head - 2000000 + 1);
       return getLogs(address, from, head).then(function (logs) {
         var last = null;
         logs.forEach(function (l) {
@@ -47,8 +82,18 @@
     });
   }
 
+  var headCache = { at: 0, value: null, pending: null };
   function blockNumber() {
-    return rpc("eth_blockNumber", []).then(function (h) { return parseInt(h, 16); });
+    var now = Date.now();
+    if (headCache.value !== null && now - headCache.at < 12000) return Promise.resolve(headCache.value);
+    if (headCache.pending) return headCache.pending;
+    headCache.pending = rpc("eth_blockNumber", []).then(function (h) {
+      headCache.value = parseInt(h, 16);
+      headCache.at = Date.now();
+      headCache.pending = null;
+      return headCache.value;
+    }, function (e) { headCache.pending = null; throw e; });
+    return headCache.pending;
   }
 
   function getLogs(address, from, to) {
@@ -132,12 +177,33 @@
     return addr ? addr.slice(0, 6) + "…" + addr.slice(-4) : "";
   }
 
+  /* Holder counts cached on device for thirty minutes, so a return
+     visit paints a full board at once while fresh censuses run. */
+  var CACHE_KEY = "hoodscan-census-v1";
+  function readCache() {
+    try { return JSON.parse(localStorage.getItem(CACHE_KEY) || "{}"); } catch (e) { return {}; }
+  }
+  function cachedCensus(address) {
+    var c = readCache()[address.toLowerCase()];
+    if (!c) return null;
+    return { holders: c.h, transfers: c.t, at: c.at, fresh: Date.now() - c.at < 1800000 };
+  }
+  function storeCensus(address, holders, transfers) {
+    try {
+      var all = readCache();
+      all[address.toLowerCase()] = { h: holders, t: transfers, at: Date.now() };
+      localStorage.setItem(CACHE_KEY, JSON.stringify(all));
+    } catch (e) { /* private mode: cache simply stays off */ }
+  }
+
   window.HoodScan = {
     totalSupply: totalSupply,
     balanceOf: balanceOf,
     windowActivity: windowActivity,
     latestActivity: latestActivity,
     scanHolders: scanHolders,
+    cachedCensus: cachedCensus,
+    storeCensus: storeCensus,
     short: short,
     ZERO: ZERO
   };
