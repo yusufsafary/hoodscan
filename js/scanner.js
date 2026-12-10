@@ -25,6 +25,28 @@
       .then(function (h) { return parseInt(h, 16); });
   }
 
+  function balanceOf(address, wallet) {
+    var data = "0x70a08231" + "0".repeat(24) + wallet.replace(/^0x/, "").toLowerCase();
+    return rpc("eth_call", [{ to: address, data: data }, "latest"])
+      .then(function (h) { return parseInt(h, 16); });
+  }
+
+  /* Transfer count and newest block inside a latest window only.
+     Fast board signal; a full holder scan stays a separate pass. */
+  function windowActivity(address) {
+    return blockNumber().then(function (head) {
+      var from = Math.max(0, head - CHUNK + 1);
+      return getLogs(address, from, head).then(function (logs) {
+        var last = null;
+        logs.forEach(function (l) {
+          var b = parseInt(l.blockNumber, 16);
+          if (last === null || b > last) last = b;
+        });
+        return { count: logs.length, lastBlock: last, head: head };
+      });
+    });
+  }
+
   function blockNumber() {
     return rpc("eth_blockNumber", []).then(function (h) { return parseInt(h, 16); });
   }
@@ -112,6 +134,8 @@
 
   window.HoodScan = {
     totalSupply: totalSupply,
+    balanceOf: balanceOf,
+    windowActivity: windowActivity,
     latestActivity: latestActivity,
     scanHolders: scanHolders,
     short: short,
