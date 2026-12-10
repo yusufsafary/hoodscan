@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Docs · HOODSCAN</title>
-<meta name="description" content="How HOODSCAN scanning, directories, and XMTP chat work.">
+<meta name="description" content="How HOODSCAN scanning, directories, and XMTP conversation proceed.">
 <meta name="theme-color" content="#060f0a">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <header class="nav">
@@ -23,32 +23,32 @@
   <div class="page-head">
     <p class="eyebrow">DOCS</p>
     <h1>How HOODSCAN <em>works</em>, in plain terms.</h1>
-    <p class="lede">Short answers on scanning, directories, chat, and a registry. Anything missing here belongs in a chat with a holder, not a support ticket queue.</p>
+    <p class="lede">Brief answers on scanning, directories, conversation, and a registry. Anything absent here belongs in conversation with a holder, not in a queue for support tickets.</p>
   </div>
 
   <section class="blk" data-idx="GUIDE" style="margin-top:34px">
     <div class="prose">
-      <h2>Reading a Top 30 board</h2>
-      <p>A home board ranks 30 tracked collections on Robinhood Chain. Supply and latest-window activity fill in as RPC answers arrive, collection by collection. Holder counts take longer: each one needs a full Transfer scan, and scans run one collection at a time in rank order after a Mutant Lab anchor scan. A value marked with dots means a read is still running.</p>
+      <h2>Reading a registry board</h2>
+      <p>A home board orders tracked collections on Robinhood Chain. Supply and activity for a recent window fill in as RPC answers arrive, collection by collection. Holder counts take longer: each asks for a full Transfer census, and censuses proceed one collection at a time, in rank order, after an anchor census of Mutant Lab. A value shown as dots marks a reading still in progress.</p>
       <h2>Running Discover</h2>
-      <p>Press Connect wallet and run Discover on Home. A browser calls balanceOf on all 30 registry contracts for your address and lists matches: collections held, token counts, and room status per holding. Balances read through public RPC, so a scan works whatever network a wallet sits on. Reject a wallet prompt and Discover stops with a plain status line; no balances read, nothing signed.</p>
-      <h2>Running a directory scan</h2>
-      <p>Open Collection and a scan starts on its own. A progress bar walks block windows of up to 10,000,000 blocks each, counting transfers as logs arrive. Rows render only at 100 percent, by design: half a map would rank wallets wrongly. Mutant Lab carries a full directory today; directories for other board collections roll out in rank order.</p>
-      <h2>Starting a chat</h2>
+      <p>Press Connect wallet and run Discover on Home. A browser calls balanceOf on every registry contract for an address and lists matches: collections held, token counts, room standing for each holding. Balances are read through public RPC, so a reading succeeds whatever network a wallet occupies. Decline a wallet prompt and Discover halts with a plain status line; no balances read, nothing signed.</p>
+      <h2>Running a directory census</h2>
+      <p>Open Collection and a census begins unprompted. A progress bar walks block windows of up to 10,000,000 blocks each, counting transfers as logs arrive. Rows render only at one hundred percent, by design: half a register would order wallets wrongly. Mutant Lab carries a full directory today; directories for other collections in a registry follow in rank order.</p>
+      <h2>Starting a conversation</h2>
       <ul>
         <li>Open Chat and connect a wallet.</li>
         <li>Sign XMTP identity prompts. Signing is free and moves no funds.</li>
-        <li>Pick a holder row in a directory, or paste any 0x address and press DM.</li>
-        <li>Write and send. History syncs from XMTP network on any device with a same wallet.</li>
+        <li>Choose a holder row in a directory, or enter any 0x address and press DM.</li>
+        <li>Write and send. History syncs from XMTP network on any device holding a same wallet.</li>
       </ul>
       <h2>Consent and spam</h2>
-      <p>XMTP sorts first contact from unknown addresses as requests. Nothing lands in a main inbox until a recipient engages. Block controls live in XMTP clients and apply network wide.</p>
+      <p>XMTP sorts first contact from unknown addresses into requests. Nothing enters a principal inbox until a recipient engages. Blocking controls live in XMTP clients and apply across a network.</p>
       <h2>Rooms and a Pass</h2>
-      <p>Every tracked collection holds one chat room, created automatically. DM stays open to any wallet. A room needs a HOODSCAN Pass plus a token from a room collection in a same wallet, up to a class width: SIGNAL 1 held collection, ECHO 3, PHANTOM 10, ZERO all 30. Holdings recheck on every visit: sell a token or a Pass and matching access closes at once. Rooms open as Pass launches; Pass mint status is Upcoming on OpenSea, with a free GTD claim for Mutant Lab holders.</p>
-      <h2>Board selection</h2>
-      <p>A board seat needs a deployed ERC-721 contract on Robinhood Chain and a public collection page. HOODSCAN verifies a contract on chain (name, interface, live supply) before listing, and ranks follow trading and transfer activity research. An unverified or undeployed collection cannot appear, and no figure on a board comes from anywhere but chain reads.</p>
-      <h2>Data honesty</h2>
-      <p>Every figure on this site traces to an RPC answer anyone can reproduce: eth_call for supply, eth_getLogs for Transfer history. HOODSCAN runs no private indexer and sells no data.</p>
+      <p>Each tracked collection holds one room for conversation, constituted automatically. DM remains open to any wallet. A room asks for a HOODSCAN Pass together with a token of a room collection in a same wallet, up to class width: SIGNAL one held collection, ECHO three, PHANTOM ten, ZERO every tracked collection. Holdings are read again at every visit: sell a token or a Pass and corresponding access closes at once. Rooms open as Pass launches; Pass mint status stands as Upcoming on OpenSea, with a free GTD claim for Mutant Lab holders.</p>
+      <h2>Admission to a registry</h2>
+      <p>A seat in a registry asks for a deployed ERC-721 contract on Robinhood Chain and a public collection page. HOODSCAN verifies a contract on chain (name, interface, live supply) ahead of listing, and order follows research into trading and transfer activity. An unverified or undeployed collection cannot appear, and no figure on a board originates anywhere but chain readings.</p>
+      <h2>Provenance of figures</h2>
+      <p>Every figure on this site traces to an RPC answer any reader can reproduce: eth_call for supply, eth_getLogs for Transfer history. HOODSCAN operates no private indexer and sells no data.</p>
     </div>
   </section>
 </main>
@@ -57,7 +57,7 @@
   <div class="wrap foot">
     <div>
       <a class="brand" href="./"><img src="img/logo.svg" width="30" height="30" alt="HOODSCAN mark">HOODSCAN</a>
-      <p class="about">An NFT scanner, owner directory, and holder chat for Robinhood Chain.</p>
+      <p class="about">A registry and census of NFT holders on Robinhood Chain, with conversation between holders.</p>
     </div>
     <div>
       <h4>Project</h4>
@@ -81,7 +81,7 @@
     <div>
       <h4>Links</h4>
       <ul>
-        <li><a href="./#top30">Top 30 board</a></li>
+        <li><a href="./#board">Registry board</a></li>
         <li><a href="https://opensea.io/collection/mutant-lab-326912939" target="_blank" rel="noopener">Mutant Lab on OpenSea</a></li>
         <li><a href="pass">HOODSCAN Pass</a></li>
         <li><a href="docs">Docs</a></li>
@@ -94,6 +94,6 @@
     <span>Independent project. Not affiliated with Robinhood Markets, Inc.</span>
   </div>
 </footer>
-<script src="js/site.js?v=1"></script>
+<script src="js/site.js?v=2"></script>
 </body>
 </html>
