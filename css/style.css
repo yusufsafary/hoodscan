@@ -281,3 +281,27 @@ td.rank{font-weight:700;color:var(--lime)}
   .cname{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .card-link{display:inline-block;padding:9px 4px}
 }
+
+/* mobile refinement pass */
+@media(max-width:640px){
+  .nav .btn{display:none}
+  .nav-in{justify-content:space-between}
+  .hero{padding-top:34px}
+  .hero h1,.blk h2{font-size:34px;line-height:1.08}
+  .lede{font-size:15.5px;line-height:1.6}
+  .sec-sub{font-size:14.5px;line-height:1.6}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{text-align:center;min-height:50px;display:flex;align-items:center;justify-content:center}
+  .eyebrow{font-size:10.5px;letter-spacing:.14em}
+  .board-tools{flex-direction:column;align-items:stretch}
+  .board-tools input{flex:none;width:100%}
+  .sort-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .sort-chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;min-height:42px}
+  .tbl-wrap td[data-act]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .foot{grid-template-columns:1fr 1fr;gap:26px 18px}
+  .foot>div:first-child{grid-column:1/-1}
+  .foot-base{flex-direction:column;gap:6px}
+  .card{padding:20px}
+  .blk{padding:44px 0}
+}
