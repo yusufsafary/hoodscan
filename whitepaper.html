@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Whitepaper · HOODSCAN</title>
+<meta name="description" content="HOODSCAN whitepaper: scan engine, owner map, XMTP messaging layer, registry model, phase two.">
+<meta name="theme-color" content="#060f0a">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./"><img src="img/logo.svg" width="34" height="34" alt="HOODSCAN mark">HOODSCAN<small>SCAN</small></a>
+    <nav class="nav-links"><a href="./">Home</a><a href="collection">Collection</a><a href="chat">Chat</a><a href="tokenomics">Tokenomics</a><a href="docs">Docs</a></nav>
+    <a class="btn" href="chat">Connect wallet</a>
+    <button class="burger" aria-label="Menu">☰</button>
+  </div>
+  <nav class="mmenu"><a href="./">Home</a><a href="collection">Collection</a><a href="chat">Chat</a><a href="tokenomics">Tokenomics</a><a href="docs">Docs</a><a href="whitepaper" class="on">Whitepaper</a><a href="about">About</a></nav>
+</header>
+<main class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">WHITEPAPER · V1</p>
+    <h1>A scanner, an owner map, a <em>conversation</em>.</h1>
+    <p class="lede">HOODSCAN turns public chain data into a living directory of NFT owners on Robinhood Chain, and gives every owner a reachable inbox through XMTP.</p>
+  </div>
+
+  <section class="blk" data-idx="PAPER" style="margin-top:34px">
+    <div class="prose">
+      <h2>1. Problem</h2>
+      <p>NFT collections on a young chain scatter across marketplaces and explorers. A holder list hides inside raw logs. Reaching a fellow holder means hunting a social handle and hoping a bio matches a wallet. Provenance is public; people behind provenance stay unreachable.</p>
+      <h2>2. Scan engine</h2>
+      <p>HOODSCAN reads Robinhood Chain (ID 4663) from a browser through public RPC. Supply comes from a direct contract call. History comes from Transfer event logs, walked in windows of up to 10,000,000 blocks, a hard RPC cap. A scan reports progress window by window, and a directory publishes only after a full pass completes, so a partial map never poses as a final one.</p>
+      <h2>3. Owner map</h2>
+      <p>Every Transfer folds into balances: mints add, burns remove, moves shift a token between wallets. An owner map ranks wallets by bag size and lists token IDs per wallet. Any visitor can re-run a scan and land on identical numbers, because inputs sit on chain for anyone to read.</p>
+      <h2>4. Messaging layer</h2>
+      <p>XMTP V3 supplies messaging. An identity binds to a wallet address and unlocks with signatures, no gas, no custody. Messages encrypt end to end and travel over XMTP network, not HOODSCAN servers. A holder directory plus XMTP turns a static holder list into a reachable community: buyers can ask, sellers can answer, collaborators can coordinate.</p>
+      <h2>5. Registry model</h2>
+      <p>Collections join through a small registry: name, contract address, supply cap, a marketplace link. A collection without a deployed contract shows as pending, with no invented address. Mutant Lab anchors a registry today; 2048 LIFE and Agent City wait on contracts.</p>
+      <h2>6. Phase two</h2>
+      <p>A HOODSCAN Pass NFT and a token follow in phase two, scoped on a Tokenomics page. Phase two opens only after scanning and chat prove useful, and any contract address publishes on this site before any opening.</p>
+      <h2>7. Risks</h2>
+      <ul>
+        <li>Public RPC can rate-limit or lag; scans show progress and fail loudly rather than guessing.</li>
+        <li>XMTP reachability needs a recipient who activated an identity once; a first contact can sit as a request until then.</li>
+        <li>Holder maps mirror chain state at scan time; a fresh transfer lands in a next pass.</li>
+        <li>NFT markets carry risk. HOODSCAN shows data and carries messages; buying or selling stays a personal decision.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="./"><img src="img/logo.svg" width="30" height="30" alt="HOODSCAN mark">HOODSCAN</a>
+      <p class="about">An NFT scanner, owner directory, and holder chat for Robinhood Chain.</p>
+    </div>
+    <div>
+      <h4>Project</h4>
+      <ul>
+        <li><a href="collection">Collection</a></li>
+        <li><a href="chat">Chat</a></li>
+        <li><a href="tokenomics">Tokenomics</a></li>
+        <li><a href="whitepaper">Whitepaper</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="about">About</a></li>
+        <li><a href="terms">Terms of Use</a></li>
+        <li><a href="privacy">Privacy Policy</a></li>
+        <li><a href="disclaimer">Disclaimer</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Links</h4>
+      <ul>
+        <li><a href="https://opensea.io/collection/mutant-lab-326912939" target="_blank" rel="noopener">Mutant Lab on OpenSea</a></li>
+        <li><a href="https://2048.life" target="_blank" rel="noopener">2048 LIFE</a></li>
+        <li><a href="https://agentcity.uk" target="_blank" rel="noopener">Agent City</a></li>
+        <li><a href="docs">Docs</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>© 2026 HOODSCAN</span>
+    <span>Robinhood Chain · ID 4663</span>
+    <span>Independent project. Not affiliated with Robinhood Markets, Inc.</span>
+  </div>
+</footer>
+<script src="js/site.js?v=1"></script>
+</body>
+</html>
