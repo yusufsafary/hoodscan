@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HOODSCAN · Top 30 NFT Board and Holder Chat for Robinhood Chain</title>
-<meta name="description" content="HOODSCAN ranks a Top 30 of NFT collections on Robinhood Chain, maps owners from chain data, and opens holder chat through XMTP. A Pass NFT gates room chat by class.">
+<title>HOODSCAN · A Registry of Leading NFT Collections on Robinhood Chain</title>
+<meta name="description" content="HOODSCAN keeps a registry of leading NFT collections on Robinhood Chain, compiles directories of holders from chain records, and opens conversation between holders over XMTP. A Pass, a membership NFT in four classes, governs room access.">
 <meta name="theme-color" content="#060f0a">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <header class="nav">
@@ -38,12 +38,12 @@
 
 <main class="wrap">
   <div class="hero">
-    <p class="eyebrow">ROBINHOOD CHAIN · CHAIN ID 4663 · TOP 30 BOARD</p>
-    <h1>A Top 30 board for Robinhood Chain NFTs, holders <em>mapped</em>.</h1>
-    <p class="lede">HOODSCAN tracks 30 leading NFT collections on Robinhood Chain, reads supply, holders, and transfers live from chain, and turns holder lists into conversations through XMTP.</p>
+    <p class="eyebrow">ROBINHOOD CHAIN · CHAIN ID 4663 · REGISTRY OF COLLECTIONS</p>
+    <h1>A living registry of Robinhood Chain collections, holders <em>catalogued</em>.</h1>
+    <p class="lede">HOODSCAN maintains a registry of leading NFT collections on Robinhood Chain. Supply, holdings, and transfers are read directly from chain and set down as a public census, and each holder entered in a census can be reached in conversation over XMTP.</p>
     <div class="hero-cta">
-      <a class="btn btn-lime" href="#top30">See Top 30 board</a>
-      <a class="btn" href="#discover">Run Discover</a>
+      <a class="btn btn-lime" href="#board">View registry board</a>
+      <a class="btn" href="#discover">Open Discover</a>
     </div>
     <div class="ruler"><span></span></div>
 
@@ -54,56 +54,56 @@
   </div>
 
   <div class="board rv" role="status">
-    <div class="cell"><b id="b-collections">30</b><span>Collections tracked</span></div>
-    <div class="cell"><b id="b-holders">···</b><span>Holders mapped so far</span></div>
+    <div class="cell"><b id="b-collections">30</b><span>Collections in registry</span></div>
+    <div class="cell"><b id="b-holders">···</b><span>Holders catalogued so far</span></div>
     <div class="cell"><b id="b-transfers">···</b><span>Transfers indexed so far</span></div>
-    <div class="cell"><b>1,111</b><span>Pass supply, locked</span></div>
+    <div class="cell"><b>1,111</b><span>Pass edition, locked</span></div>
   </div>
 
-  <section class="blk rv" data-idx="01 / TOP 30" id="top30">
-    <div class="sec-head"><h2>Top 30 board</h2><span class="tag">ROBINHOOD CHAIN · LIVE READS</span></div>
-    <p class="sec-sub">Ranks follow trading and transfer activity research across Robinhood Chain collections, snapshot Dec 2026. Supply and latest-window activity read live in your browser. Holder counts stream in as full Transfer scans finish, one collection at a time. Every contract on this board passed an on-chain check: name, ERC-721 interface, live supply.</p>
+  <section class="blk rv" data-idx="01 / REGISTRY" id="board">
+    <div class="sec-head"><h2>Registry board</h2><span class="tag">ROBINHOOD CHAIN · LIVE READINGS</span></div>
+    <p class="sec-sub">Order follows research into trading and transfer activity across Robinhood Chain, snapshot December 2026. Supply and recent activity are read live in a visitor browser. Holder counts arrive as full Transfer censuses complete, one collection at a time. Admission to a registry follows verification on chain: name, ERC-721 interface, and a live supply reading. No specimen enters on reputation alone.</p>
     <div class="tbl-wrap">
       <table>
-        <thead><tr><th>Rank</th><th>Collection</th><th>Holders</th><th>Supply, live</th><th>Latest window activity</th><th>Open</th></tr></thead>
-        <tbody id="top30-body"></tbody>
+        <thead><tr><th>Rank</th><th>Collection</th><th>Holders</th><th>Supply, live</th><th>Activity, recent window</th><th>Open</th></tr></thead>
+        <tbody id="board-body"></tbody>
       </table>
     </div>
-    <p class="board-note" id="board-note">Holder scans run in rank order after a Mutant Lab anchor scan. A count appears only after a full pass completes, so a partial map never poses as a final one.</p>
+    <p class="board-note" id="board-note">Holder censuses proceed in rank order, beginning with an anchor census of Mutant Lab. A count appears only once a full pass completes, so a partial census never presents as a finished one.</p>
   </section>
 
   <section class="blk rv" data-idx="02 / DISCOVER" id="discover">
-    <div class="sec-head"><h2>Discover</h2><span class="tag">CONNECT · SCAN · MATCH</span></div>
-    <p class="sec-sub">Connect a wallet and HOODSCAN scans balances across all 30 contracts. A panel answers in seconds: how many Top 30 collections sit in your wallet, and which holder rooms match your holdings. Browsing a board needs no wallet and no Pass.</p>
-    <div class="status"><span class="dot" id="disc-dot"></span><span id="disc-status">No wallet connected yet. A scan reads balances only; nothing moves and nothing signs.</span></div>
+    <div class="sec-head"><h2>Discover</h2><span class="tag">CONNECT · READ · MATCH</span></div>
+    <p class="sec-sub">Connect a wallet and HOODSCAN reads balances across every contract in a registry. A panel answers within seconds: holdings found across tracked collections, set out one by one, with rooms corresponding to each holding. Reading a board asks for no wallet and no Pass.</p>
+    <div class="status"><span class="dot" id="disc-dot"></span><span id="disc-status">No wallet connected yet. A reading touches balances only; nothing moves, nothing signs.</span></div>
     <button class="btn btn-lime" id="disc-btn">Connect wallet and run Discover</button>
     <div class="disc-panel" id="disc-panel" hidden>
-      <h3 id="disc-head">You hold 0 of Top 30</h3>
+      <h3 id="disc-head">Holdings found across tracked collections</h3>
       <div id="disc-list"></div>
       <p class="disc-pass" id="disc-pass"></p>
     </div>
   </section>
 
   <section class="blk rv" data-idx="03 / ACTIVITY">
-    <div class="sec-head"><h2>Latest movement</h2><span class="tag">READ FROM CHAIN, NO CACHE</span></div>
-    <p class="sec-sub">Newest mints and transfers for Mutant Lab, a board collection with a full live directory on HOODSCAN, pulled from Transfer logs on Robinhood Chain a moment ago.</p>
-    <div class="feed" id="feed"><p class="empty-note">Scanning chain…</p></div>
+    <div class="sec-head"><h2>Recent movement</h2><span class="tag">READ FROM CHAIN, NO CACHE</span></div>
+    <p class="sec-sub">Newest mints and transfers for Mutant Lab, a collection holding a full directory in this registry, drawn from Transfer logs on Robinhood Chain moments ago.</p>
+    <div class="feed" id="feed"><p class="empty-note">Reading chain…</p></div>
   </section>
 
-  <section class="blk rv" data-idx="04 / FLOW">
-    <div class="sec-head"><h2>Board. Discover. Talk.</h2><span class="tag">HOW HOODSCAN WORKS</span></div>
-    <p class="sec-sub">Three moves, all verifiable in a browser.</p>
+  <section class="blk rv" data-idx="04 / METHOD">
+    <div class="sec-head"><h2>Registry. Discover. Conversation.</h2><span class="tag">HOW HOODSCAN PROCEEDS</span></div>
+    <p class="sec-sub">Three movements, each verifiable in a browser.</p>
     <div class="steps">
-      <div class="step"><p class="n">STEP 01</p><h3>Board</h3><p>Start from a Top 30 board. Pick any collection to see supply, holders, and recent transfers, all read from chain in your browser.</p></div>
-      <div class="step"><p class="n">STEP 02</p><h3>Discover</h3><p>Connect a wallet. A balance scan across 30 contracts shows which collections you hold. No forms, no sign-up, no custody.</p></div>
-      <div class="step"><p class="n">STEP 03</p><h3>Talk</h3><p>Message any holder by DM over XMTP. Collection rooms open with a HOODSCAN Pass; sell a token and room access closes at once.</p></div>
+      <div class="step"><p class="n">STEP 01</p><h3>Registry</h3><p>Begin at a board. Choose any collection and read supply, holders, and recent transfers, all taken from chain in a browser.</p></div>
+      <div class="step"><p class="n">STEP 02</p><h3>Discover</h3><p>Connect a wallet. A balance reading across registry contracts shows which collections a wallet holds. No forms, no accounts, no custody.</p></div>
+      <div class="step"><p class="n">STEP 03</p><h3>Conversation</h3><p>Write to any holder by DM over XMTP. Rooms open to holders of a HOODSCAN Pass; sell a token and room access closes at once.</p></div>
     </div>
   </section>
 
   <section class="blk rv" data-idx="05 / PASS">
-    <div class="sec-head"><h2>HOODSCAN Pass, a membership card for a board</h2><span class="tag">MINT UPCOMING</span></div>
-    <p class="sec-sub">Without a Pass, HOODSCAN stays read-only: boards and directories stay public for everyone. A Pass binds your holdings across Top 30 into one membership and opens room chat, width set by class: SIGNAL 1 held collection, ECHO 3, PHANTOM 10, ZERO all 30. Supply is locked at 1,111. Mint opens on OpenSea, and Mutant Lab holders hold a free GTD claim.</p>
-    <a class="btn" href="pass">See Pass classes</a>
+    <div class="sec-head"><h2>HOODSCAN Pass, a membership card bound to holdings</h2><span class="tag">MINT UPCOMING</span></div>
+    <p class="sec-sub">Without a Pass, HOODSCAN remains open for reading alone: boards and directories stay public for everyone. A Pass binds holdings across tracked collections into one membership and opens room chat, width set by class: SIGNAL one held collection, ECHO three, PHANTOM ten, ZERO every tracked collection. An edition stands locked at 1,111. Mint opens on OpenSea, and Mutant Lab holders hold a free GTD claim.</p>
+    <a class="btn" href="pass">Examine Pass classes</a>
   </section>
 </main>
 
@@ -111,7 +111,7 @@
   <div class="wrap foot">
     <div>
       <a class="brand" href="./"><img src="img/logo.svg" width="30" height="30" alt="HOODSCAN mark">HOODSCAN</a>
-      <p class="about">An NFT scanner, owner directory, and holder chat for Robinhood Chain.</p>
+      <p class="about">A registry and census of NFT holders on Robinhood Chain, with conversation between holders.</p>
     </div>
     <div>
       <h4>Project</h4>
@@ -135,7 +135,7 @@
     <div>
       <h4>Links</h4>
       <ul>
-        <li><a href="./#top30">Top 30 board</a></li>
+        <li><a href="./#board">Registry board</a></li>
         <li><a href="https://opensea.io/collection/mutant-lab-326912939" target="_blank" rel="noopener">Mutant Lab on OpenSea</a></li>
         <li><a href="pass">HOODSCAN Pass</a></li>
         <li><a href="docs">Docs</a></li>
@@ -149,10 +149,10 @@
   </div>
 </footer>
 
-<script src="js/collections.js?v=2"></script>
+<script src="js/collections.js?v=3"></script>
 <script src="js/scanner.js?v=2"></script>
-<script src="js/site.js?v=1"></script>
-<script src="js/home.js?v=2"></script>
-<script src="js/discover.js?v=1"></script>
+<script src="js/site.js?v=2"></script>
+<script src="js/home.js?v=3"></script>
+<script src="js/discover.js?v=2"></script>
 </body>
 </html>
