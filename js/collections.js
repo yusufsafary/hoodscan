@@ -1,8 +1,8 @@
-/* HOODSCAN Top 30 registry. One row per tracked collection on
-   Robinhood Chain. A contract enters this list only after on-chain
-   verification: name, symbol, ERC-721 interface, and a live supply
-   read, cross-checked against a public collection page. Board,
-   Discover, directory, and rooms all read from here. */
+/* HOODSCAN registry. One entry per tracked collection on Robinhood
+   Chain. A contract enters this register only after verification on
+   chain: name, symbol, ERC-721 interface, and a live supply reading,
+   cross-checked against a public collection page. Board, Discover,
+   directory, and rooms all read from here. */
 window.HOOD_REGISTRY = [
   { rank: 1, id: "stonkbrokers", name: "StonkBrokers", contract: "0x539cdd042c2f3d93ebc5be7dfff0c79f3b4fabf0", status: "tracked", osUrl: "https://opensea.io/collection/stonkbrokers-434284142", blurb: "Pixel brokers from Clutch Labs. Each token carries its own token-bound wallet." },
   { rank: 2, id: "chain-mancers", name: "Chain Mancers", contract: "0x797a2e030b7e49107c8f07bf0300ea9cae88ca57", status: "tracked", osUrl: "https://opensea.io/collection/chain-mancers", blurb: "Wizard collection from a team behind Mancer trading app." },
@@ -36,11 +36,11 @@ window.HOOD_REGISTRY = [
   { rank: 30, id: "ascendants", name: "Ascendants", contract: "0x0802689abb6762e146a979556794cb9e1b9afc45", status: "tracked", osUrl: "https://opensea.io/collection/ascendants-92440533", blurb: "Ascendants, 5,000 pieces from Ascendants Games." }
 ];
 
-/* HOODSCAN Pass classes. Supply locked at 1,111. Chat width counts
-   held Top 30 collections a Pass unlocks for room chat. */
+/* HOODSCAN Pass classes. Edition locked at 1,111. Chat width counts
+   held collections in a registry for which a Pass opens room chat. */
 window.HOOD_PASS = [
-  { cls: "SIGNAL", supply: 611, width: 1, img: "img/pass-signal.webp", note: "Room chat in 1 held collection." },
-  { cls: "ECHO", supply: 333, width: 3, img: "img/pass-echo.webp", note: "Room chat in 3 held collections." },
-  { cls: "PHANTOM", supply: 123, width: 10, img: "img/pass-phantom.webp", note: "Room chat in 10 held collections." },
-  { cls: "ZERO", supply: 44, width: 30, img: "img/pass-zero.webp", note: "Room chat in all 30 collections, plus a founding member badge." }
+  { cls: "SIGNAL", supply: 611, width: 1, img: "img/pass-signal.webp", note: "Room conversation in one held collection." },
+  { cls: "ECHO", supply: 333, width: 3, img: "img/pass-echo.webp", note: "Room conversation in three held collections." },
+  { cls: "PHANTOM", supply: 123, width: 10, img: "img/pass-phantom.webp", note: "Room conversation in ten held collections." },
+  { cls: "ZERO", supply: 44, width: 30, img: "img/pass-zero.webp", note: "Room conversation across every tracked collection, with a founding member badge." }
 ];
