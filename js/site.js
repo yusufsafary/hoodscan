@@ -10,14 +10,20 @@
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* reveal on scroll, transform and opacity only */
+  /* reveal on scroll, transform and opacity only, non-uniform stagger */
   var rv = document.querySelectorAll(".rv");
   if ("IntersectionObserver" in window && !reduced) {
+    var steps = [0, 55, 95, 150, 190];
+    var batch = 0;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) {
-          e.target.classList.add("in");
-          io.unobserve(e.target);
+          var el = e.target;
+          el.style.transitionDelay = steps[batch % steps.length] + "ms";
+          batch++;
+          el.classList.add("in");
+          setTimeout(function () { el.style.transitionDelay = ""; }, 600);
+          io.unobserve(el);
         }
       });
     }, { threshold: 0.12 });
@@ -92,13 +98,22 @@
     drawSweep(2.2);
     return;
   }
+  /* sweep runs only while a stage sits in view, so an idle page costs nothing */
+  var stageVisible = true;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      stageVisible = entries[0].isIntersecting;
+    }, { threshold: 0.02 }).observe(stage);
+  }
   var start = null;
   function frame(ts) {
     if (start === null) start = ts;
-    var t = (ts - start) / 1000;
-    var ang = (t * (Math.PI * 2) / 7.5) % (Math.PI * 2);
-    drawSweep(ang);
-    lightCards(ang);
+    if (stageVisible) {
+      var t = (ts - start) / 1000;
+      var ang = (t * (Math.PI * 2) / 7.5) % (Math.PI * 2);
+      drawSweep(ang);
+      lightCards(ang);
+    }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
