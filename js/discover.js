@@ -1,8 +1,9 @@
-/* HOODSCAN Discover. Connect a wallet and a browser scans balances
-   across all Top 30 contracts through public RPC: which tracked
-   collections a wallet holds, how many, and which holder rooms match.
-   Balances read through HOODSCAN RPC calls, so a scan works on any
-   network a wallet sits on. A failure lands in a status line. */
+/* HOODSCAN Discover. Connect a wallet and a browser reads balances
+   across every registry contract through public RPC: which tracked
+   collections a wallet holds, in what number, and which holder rooms
+   correspond. Balances read through HOODSCAN RPC calls, so a reading
+   works on any network a wallet occupies. A failure lands in a
+   status line. */
 (function () {
   var btn = document.getElementById("disc-btn");
   var dot = document.getElementById("disc-dot");
@@ -29,7 +30,7 @@
     window.ethereum.request({ method: "eth_requestAccounts" }).then(function (accounts) {
       var wallet = accounts && accounts[0];
       if (!wallet) throw new Error("Wallet returned no account.");
-      setStatus("Wallet " + HoodScan.short(wallet.toLowerCase()) + " connected. Scanning balances across " + reg.length + " contracts…");
+      setStatus("Wallet " + HoodScan.short(wallet.toLowerCase()) + " connected. Reading balances across " + reg.length + " registry contracts…");
       var found = [];
       var chain = Promise.resolve();
       reg.forEach(function (c) {
@@ -42,12 +43,14 @@
       return chain.then(function () { return found; });
     }).then(function (found) {
       panel.hidden = false;
-      headEl.textContent = "You hold " + found.length + " of Top 30";
+      headEl.textContent = found.length
+        ? "Holdings found in " + found.length + " tracked " + (found.length === 1 ? "collection" : "collections")
+        : "No holdings found across tracked collections";
       listEl.innerHTML = "";
       if (!found.length) {
         var p = document.createElement("p");
         p.className = "empty-note";
-        p.textContent = "No tracked collections in this wallet yet. Holding any Top 30 collection opens a matching holder room once Pass gating goes live.";
+        p.textContent = "No tracked collections rest in this wallet yet. Holding any collection in a registry opens a corresponding holder room once Pass gating goes live.";
         listEl.appendChild(p);
       }
       found.forEach(function (f) {
@@ -59,7 +62,7 @@
         row.querySelector(".chatbtn").href = "chat";
         listEl.appendChild(row);
       });
-      passEl.textContent = "HOODSCAN Pass is not minted yet. Mint status: Upcoming on OpenSea. A Pass turns holdings above into room access, width set by Pass class.";
+      passEl.textContent = "HOODSCAN Pass is not minted yet. Mint status: Upcoming on OpenSea. A Pass turns holdings above into room access, width set by class.";
       setStatus("Discover complete. Balances read live from chain for a connected wallet.", "ok");
       btn.textContent = "Run Discover again";
       btn.disabled = false;
