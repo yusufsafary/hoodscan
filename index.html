@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HOODSCAN · NFT Scanner and Holder Chat for Robinhood Chain</title>
+<meta name="description" content="HOODSCAN scans NFT collections on Robinhood Chain, maps owners, and opens encrypted wallet to wallet chat through XMTP.">
+<meta name="theme-color" content="#060f0a">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./"><img src="img/logo.svg" width="34" height="34" alt="HOODSCAN mark">HOODSCAN<small>SCAN</small></a>
+    <nav class="nav-links">
+      <a href="./" class="on">Home</a>
+      <a href="collection">Collection</a>
+      <a href="chat">Chat</a>
+      <a href="tokenomics">Tokenomics</a>
+      <a href="docs">Docs</a>
+    </nav>
+    <a class="btn" href="chat">Connect wallet</a>
+    <button class="burger" aria-label="Menu">☰</button>
+  </div>
+  <nav class="mmenu">
+    <a href="./" class="on">Home</a>
+    <a href="collection">Collection</a>
+    <a href="chat">Chat</a>
+    <a href="tokenomics">Tokenomics</a>
+    <a href="whitepaper">Whitepaper</a>
+    <a href="docs">Docs</a>
+    <a href="about">About</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="eyebrow">ROBINHOOD CHAIN · CHAIN ID 4663 · LIVE SCAN</p>
+    <h1>Every NFT on Robinhood Chain, under one <em>scan</em>.</h1>
+    <p class="lede">HOODSCAN reads chain data live, maps owners behind each collection, and opens direct wallet to wallet chat through XMTP. No middleman, no sign-up form, just addresses and proof.</p>
+    <div class="hero-cta">
+      <a class="btn btn-lime" href="collection">Browse owner directory</a>
+      <a class="btn" href="chat">Open holder chat</a>
+    </div>
+    <div class="ruler"><span></span></div>
+
+    <div class="stage">
+      <canvas id="radar" aria-hidden="true"></canvas>
+      <div class="cards" id="cards"></div>
+    </div>
+  </div>
+
+  <div class="board rv" role="status">
+    <div class="cell"><b id="b-collections">3</b><span>Collections tracked</span></div>
+    <div class="cell"><b id="b-supply">···</b><span>Mutant Lab supply, live</span></div>
+    <div class="cell"><b id="b-holders">···</b><span>Holders mapped</span></div>
+    <div class="cell"><b id="b-transfers">···</b><span>Transfers indexed</span></div>
+  </div>
+
+  <section class="blk rv" data-idx="01 / ACTIVITY">
+    <div class="sec-head"><h2>Latest movement</h2><span class="tag">READ FROM CHAIN, NO CACHE</span></div>
+    <p class="sec-sub">Newest mints and transfers for Mutant Lab, pulled from Transfer logs on Robinhood Chain a moment ago.</p>
+    <div class="feed" id="feed"><p class="empty-note">Scanning chain…</p></div>
+  </section>
+
+  <section class="blk rv" data-idx="02 / METHOD">
+    <div class="sec-head"><h2>Scan. Map. Talk.</h2><span class="tag">HOW HOODSCAN WORKS</span></div>
+    <p class="sec-sub">Three moves, all verifiable in a browser.</p>
+    <div class="steps">
+      <div class="step"><p class="n">STEP 01</p><h3>Scan</h3><p>A browser reads Robinhood Chain RPC directly: supply, mints, transfers. Chunked log scans cover wide block ranges without a private indexer.</p></div>
+      <div class="step"><p class="n">STEP 02</p><h3>Map owners</h3><p>Transfer history folds into an owner map: who holds what, how many, since which block. Directory updates as a scan completes.</p></div>
+      <div class="step"><p class="n">STEP 03</p><h3>Talk</h3><p>Any holder is one tap away. XMTP carries encrypted DMs between wallet addresses, so a collection becomes a conversation.</p></div>
+    </div>
+  </section>
+
+  <section class="blk rv" data-idx="03 / PHASE TWO">
+    <div class="sec-head"><h2>HOODSCAN Pass arrives in phase two</h2><span class="tag">NOT OPEN YET</span></div>
+    <p class="sec-sub">A Pass NFT for active scanners and holders is planned once a directory proves itself. No mint runs today, no token exists today. Structure sits on a Tokenomics page, open for reading now.</p>
+    <a class="btn" href="tokenomics">Read Tokenomics</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="./"><img src="img/logo.svg" width="30" height="30" alt="HOODSCAN mark">HOODSCAN</a>
+      <p class="about">An NFT scanner, owner directory, and holder chat for Robinhood Chain.</p>
+    </div>
+    <div>
+      <h4>Project</h4>
+      <ul>
+        <li><a href="collection">Collection</a></li>
+        <li><a href="chat">Chat</a></li>
+        <li><a href="tokenomics">Tokenomics</a></li>
+        <li><a href="whitepaper">Whitepaper</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="about">About</a></li>
+        <li><a href="terms">Terms of Use</a></li>
+        <li><a href="privacy">Privacy Policy</a></li>
+        <li><a href="disclaimer">Disclaimer</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Links</h4>
+      <ul>
+        <li><a href="https://opensea.io/collection/mutant-lab-326912939" target="_blank" rel="noopener">Mutant Lab on OpenSea</a></li>
+        <li><a href="https://2048.life" target="_blank" rel="noopener">2048 LIFE</a></li>
+        <li><a href="https://agentcity.uk" target="_blank" rel="noopener">Agent City</a></li>
+        <li><a href="docs">Docs</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>© 2026 HOODSCAN</span>
+    <span>Robinhood Chain · ID 4663</span>
+    <span>Independent project. Not affiliated with Robinhood Markets, Inc.</span>
+  </div>
+</footer>
+
+<script src="js/collections.js?v=1"></script>
+<script src="js/scanner.js?v=1"></script>
+<script src="js/site.js?v=1"></script>
+<script src="js/home.js?v=1"></script>
+</body>
+</html>
