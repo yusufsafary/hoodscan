@@ -7,7 +7,7 @@
 <meta name="description" content="HOODSCAN keeps a registry of leading NFT collections on Robinhood Chain, compiles directories of holders from chain records, and opens conversation between holders over XMTP. A Pass, a membership NFT in four classes, governs room access.">
 <meta name="theme-color" content="#060f0a">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <header class="nav">
@@ -63,6 +63,15 @@
   <section class="blk rv" data-idx="01 / REGISTRY" id="board">
     <div class="sec-head"><h2>Registry board</h2><span class="tag">ROBINHOOD CHAIN · LIVE READINGS</span></div>
     <p class="sec-sub">Order follows research into trading and transfer activity across Robinhood Chain, snapshot December 2026. Supply and recent activity are read live in a visitor browser. Holder counts arrive as full Transfer censuses complete, one collection at a time. Admission to a registry follows verification on chain: name, ERC-721 interface, and a live supply reading. No specimen enters on reputation alone.</p>
+    <div class="board-tools">
+      <input id="board-search" type="search" placeholder="Search by name or contract" aria-label="Search collections" autocomplete="off">
+      <div class="sort-chips" role="group" aria-label="Sort board">
+        <button class="chip on" data-sort="rank">Rank</button>
+        <button class="chip" data-sort="holders">Holders</button>
+        <button class="chip" data-sort="supply">Supply</button>
+        <button class="chip" data-sort="activity">Activity</button>
+      </div>
+    </div>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>Rank</th><th>Collection</th><th>Holders</th><th>Supply, live</th><th>Activity, recent window</th><th>Open</th></tr></thead>
@@ -107,6 +116,14 @@
   </section>
 </main>
 
+<nav class="bnav" aria-label="Mobile">
+  <a href="./" class="on">Home</a>
+  <a href="collection">Directory</a>
+  <a href="chat">Chat</a>
+  <a href="pass">Pass</a>
+  <a href="./#discover">Discover</a>
+</nav>
+
 <footer>
   <div class="wrap foot">
     <div>
@@ -136,7 +153,6 @@
       <h4>Links</h4>
       <ul>
         <li><a href="./#board">Registry board</a></li>
-        <li><a href="https://opensea.io/collection/mutant-lab-326912939" target="_blank" rel="noopener">Mutant Lab on OpenSea</a></li>
         <li><a href="pass">HOODSCAN Pass</a></li>
         <li><a href="docs">Docs</a></li>
       </ul>
@@ -150,9 +166,9 @@
 </footer>
 
 <script src="js/collections.js?v=3"></script>
-<script src="js/scanner.js?v=2"></script>
+<script src="js/scanner.js?v=3"></script>
 <script src="js/site.js?v=2"></script>
-<script src="js/home.js?v=3"></script>
+<script src="js/home.js?v=4"></script>
 <script src="js/discover.js?v=2"></script>
 </body>
 </html>
