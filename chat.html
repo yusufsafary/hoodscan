@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chat · HOODSCAN Holder Chat over XMTP</title>
+<meta name="description" content="Encrypted wallet to wallet chat with NFT holders on Robinhood Chain, powered by XMTP V3.">
+<meta name="theme-color" content="#060f0a">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./"><img src="img/logo.svg" width="34" height="34" alt="HOODSCAN mark">HOODSCAN<small>SCAN</small></a>
+    <nav class="nav-links"><a href="./">Home</a><a href="collection">Collection</a><a href="chat" class="on">Chat</a><a href="tokenomics">Tokenomics</a><a href="docs">Docs</a></nav>
+    <a class="btn" href="chat">Connect wallet</a>
+    <button class="burger" aria-label="Menu">☰</button>
+  </div>
+  <nav class="mmenu"><a href="./">Home</a><a href="collection">Collection</a><a href="chat" class="on">Chat</a><a href="tokenomics">Tokenomics</a><a href="docs">Docs</a><a href="whitepaper">Whitepaper</a><a href="about">About</a></nav>
+</header>
+<main class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">HOLDER CHAT · XMTP V3</p>
+    <h1>Talk to any <em>holder</em>, wallet to wallet.</h1>
+    <p class="lede">Chats run over XMTP, an encrypted messaging network keyed by wallet address. A single signature activates an identity; messages never pass through a HOODSCAN server.</p>
+  </div>
+
+  <section class="blk" data-idx="CHAT" style="margin-top:34px">
+    <div class="chat-grid">
+      <div class="panel">
+        <h3>Identity</h3>
+        <p>Connect a wallet holding an address on Robinhood Chain. XMTP asks for signatures to create or load an encrypted identity. Signatures cost no gas.</p>
+        <div class="status"><span class="dot" id="chat-dot"></span><span id="chat-status">Chat module loading…</span></div>
+        <p class="mono" id="me-addr" style="font-size:12px;color:var(--faint)"></p>
+        <div style="height:12px"></div>
+        <button class="btn btn-lime" id="connect-btn" disabled>Connect wallet</button>
+        <div class="newchat">
+          <input type="text" id="peer-input" placeholder="0x… holder address" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button class="btn" id="new-chat-btn">DM</button>
+        </div>
+        <h3 style="margin-top:22px">Conversations</h3>
+        <div class="convo" id="convo-list"><p class="empty-note">Connect a wallet to sync conversations.</p></div>
+      </div>
+      <div class="panel">
+        <h3 id="peer-label">No conversation open</h3>
+        <p>Pick a holder from a directory, or paste an address. A first message to a fresh address lands as a request until a recipient activates XMTP and accepts.</p>
+        <div style="height:12px"></div>
+        <div class="msgs" id="msgs"><p class="empty-note">Messages show here, end to end encrypted.</p></div>
+        <div class="sendrow">
+          <input type="text" id="send-input" placeholder="Write a message…" disabled>
+          <button class="btn btn-lime" id="send-btn" disabled>Send</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="./"><img src="img/logo.svg" width="30" height="30" alt="HOODSCAN mark">HOODSCAN</a>
+      <p class="about">An NFT scanner, owner directory, and holder chat for Robinhood Chain.</p>
+    </div>
+    <div>
+      <h4>Project</h4>
+      <ul>
+        <li><a href="collection">Collection</a></li>
+        <li><a href="chat">Chat</a></li>
+        <li><a href="tokenomics">Tokenomics</a></li>
+        <li><a href="whitepaper">Whitepaper</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="about">About</a></li>
+        <li><a href="terms">Terms of Use</a></li>
+        <li><a href="privacy">Privacy Policy</a></li>
+        <li><a href="disclaimer">Disclaimer</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Links</h4>
+      <ul>
+        <li><a href="https://opensea.io/collection/mutant-lab-326912939" target="_blank" rel="noopener">Mutant Lab on OpenSea</a></li>
+        <li><a href="https://2048.life" target="_blank" rel="noopener">2048 LIFE</a></li>
+        <li><a href="https://agentcity.uk" target="_blank" rel="noopener">Agent City</a></li>
+        <li><a href="docs">Docs</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>© 2026 HOODSCAN</span>
+    <span>Robinhood Chain · ID 4663</span>
+    <span>Independent project. Not affiliated with Robinhood Markets, Inc.</span>
+  </div>
+</footer>
+<script src="js/chat.js?v=1"></script>
+<script src="js/site.js?v=1"></script>
+</body>
+</html>
