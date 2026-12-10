@@ -7,7 +7,7 @@
 <meta name="description" content="How HOODSCAN handles chain data, wallet addresses, and encrypted messages.">
 <meta name="theme-color" content="#060f0a">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <header class="nav">
@@ -23,16 +23,16 @@
   <div class="page-head">
     <p class="eyebrow">LEGAL · PRIVACY</p>
     <h1>Privacy <em>Policy</em>.</h1>
-    <p class="lede">HOODSCAN is built to know as little as possible. Most of a product runs in your browser, and this page spells out everything else.</p>
+    <p class="lede">HOODSCAN is built to know as little as possible. Most of a service runs inside a visitor browser; everything else is set out on this page.</p>
   </div>
 
   <section class="blk" data-idx="PRIVACY" style="margin-top:34px">
     <div class="prose">
       <h2>Data this site touches</h2>
       <ul>
-        <li><b>Chain data.</b> Public by nature. Scans read contract state and Transfer logs through RPC; results render locally.</li>
-        <li><b>Wallet address.</b> Shared by your wallet only after you connect. An address serves XMTP identity and conversation routing.</li>
-        <li><b>Messages.</b> Encrypted end to end over XMTP. HOODSCAN servers never see message content, because no HOODSCAN server carries messages.</li>
+        <li><b>Chain data.</b> Public by nature. Readings take contract state and Transfer logs through RPC; results render locally.</li>
+        <li><b>Wallet address.</b> Shared by a wallet only after connection. An address serves XMTP identity and routing of conversations.</li>
+        <li><b>Messages.</b> Encrypted end to end over XMTP. No HOODSCAN server ever sees message content, since no HOODSCAN server carries messages.</li>
       </ul>
       <h2>Data this site does not collect</h2>
       <ul>
@@ -41,9 +41,9 @@
         <li>No custody of keys, funds, or NFTs.</li>
       </ul>
       <h2>Third parties</h2>
-      <p>RPC endpoints receive standard request data (queried addresses, IP metadata at a provider edge). XMTP network nodes route encrypted envelopes under XMTP protocol rules. Fonts and libraries ship from this domain where practical, to keep outside calls few.</p>
+      <p>RPC endpoints receive standard request data (addresses queried, IP metadata at a provider edge). XMTP network nodes route encrypted envelopes under XMTP protocol rules. Fonts and libraries are served from this domain wherever practical, keeping outside calls few.</p>
       <h2>Local storage</h2>
-      <p>XMTP client libraries may keep identity keys and conversation cache in browser storage, so a returning wallet skips setup. Clearing browser storage resets a local chat state; on-chain data stays unaffected.</p>
+      <p>XMTP client libraries may keep identity keys and a conversation cache in browser storage, so a returning wallet skips setup. Clearing browser storage resets local chat state; chain records remain unaffected.</p>
     </div>
   </section>
 </main>
@@ -52,7 +52,7 @@
   <div class="wrap foot">
     <div>
       <a class="brand" href="./"><img src="img/logo.svg" width="30" height="30" alt="HOODSCAN mark">HOODSCAN</a>
-      <p class="about">An NFT scanner, owner directory, and holder chat for Robinhood Chain.</p>
+      <p class="about">A registry and census of NFT holders on Robinhood Chain, with conversation between holders.</p>
     </div>
     <div>
       <h4>Project</h4>
@@ -76,7 +76,7 @@
     <div>
       <h4>Links</h4>
       <ul>
-        <li><a href="./#top30">Top 30 board</a></li>
+        <li><a href="./#board">Registry board</a></li>
         <li><a href="https://opensea.io/collection/mutant-lab-326912939" target="_blank" rel="noopener">Mutant Lab on OpenSea</a></li>
         <li><a href="pass">HOODSCAN Pass</a></li>
         <li><a href="docs">Docs</a></li>
@@ -89,6 +89,6 @@
     <span>Independent project. Not affiliated with Robinhood Markets, Inc.</span>
   </div>
 </footer>
-<script src="js/site.js?v=1"></script>
+<script src="js/site.js?v=2"></script>
 </body>
 </html>
