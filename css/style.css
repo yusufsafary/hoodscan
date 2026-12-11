@@ -1071,3 +1071,7 @@ footer{border-top:1px solid var(--line)}
   .sb-big{font-size:15.5px}
   .sb-small{font-size:9px}
 }
+
+/* audit 1211: chat rows keep input usable on mobile */
+@media(max-width:860px){.newchat .btn,.sendrow .btn{width:auto;min-height:48px}}
+.dir-more{display:block;margin:18px auto 0}
