@@ -1040,3 +1040,34 @@ footer{border-top:1px solid var(--line)}
   .hero .lede,.hero h1{animation:none}
 }
 .hero-product .p-tag{white-space:nowrap}
+
+/* Eco strip: aligned professional logo grid */
+.eco-strip{margin-top:28px;border:1px solid rgba(233,229,211,.12);border-radius:6px;background:transparent;overflow:hidden}
+.eco-group{padding:26px 28px 28px}
+.eco-backers,.eco-app{border-top:1px solid rgba(233,229,211,.08);background:transparent}
+.eco-label{display:block;text-align:center;font-family:'Space Mono',monospace;font-size:10px;font-weight:400;letter-spacing:.28em;color:var(--faint);margin:0 0 22px}
+.eco-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0;align-items:stretch}
+.eco-row-2{grid-template-columns:repeat(2,1fr);max-width:480px;margin:0 auto}
+.eco-item{display:flex;align-items:center;justify-content:center;gap:11px;min-height:44px;padding:4px 10px;border:none!important;font-size:15px;font-weight:600;color:#e8e4d2;white-space:nowrap;line-height:1}
+.eco-item img,.eco-item>svg{width:27px;height:27px;object-fit:contain;flex:none;display:block}
+.eco-item b{font-weight:600;line-height:1}
+.eco-xmtp{display:inline-flex;align-items:center;justify-content:center;height:27px;min-width:52px;padding:0 8px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.05em;color:#0a1710;background:#e8e4d2;border-radius:6px;flex:none;line-height:1}
+.eco-app-note{text-align:center;color:var(--mut);font-size:13.5px;line-height:1.6;margin:0 auto 20px;max-width:480px}
+.store-badges{display:flex;justify-content:center;gap:14px;flex-wrap:nowrap}
+.store-badge{position:static;display:flex;align-items:center;justify-content:flex-start;gap:12px;width:208px;height:60px;padding:0 18px;background:#000;border:1px solid rgba(233,229,211,.28);border-radius:9px;color:#fff;box-shadow:none;flex:none}
+.store-badge>svg{flex:none;display:block}
+.sb-text{display:flex;flex-direction:column;justify-content:center;line-height:1.15;text-align:left}
+.sb-small{font-size:10px;letter-spacing:.03em;color:rgba(255,255,255,.8);line-height:1.2}
+.sb-big{font-size:19px;font-weight:700;letter-spacing:.01em;white-space:nowrap;line-height:1.15}
+.sb-soon{display:none}
+@media(max-width:640px){
+  .eco-group{padding:22px 14px 24px}
+  .eco-row{grid-template-columns:repeat(2,1fr);row-gap:18px}
+  .eco-row-2{grid-template-columns:repeat(2,1fr);row-gap:0}
+  .eco-item{justify-content:flex-start;padding:2px 4px 2px 14px;font-size:14px;min-height:40px}
+  .eco-row-2 .eco-item{justify-content:center;padding:2px 4px}
+  .store-badges{gap:10px}
+  .store-badge{flex:1 1 0;width:auto;height:56px;padding:0 12px;gap:9px;justify-content:center}
+  .sb-big{font-size:15.5px}
+  .sb-small{font-size:9px}
+}
