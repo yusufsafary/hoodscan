@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://hoodscan.world/img/og.png?v=2">
 <meta property="og:title" content="HOODSCAN · A Registry of Leading NFT Collections on Robinhood Chain">
 <meta property="og:description" content="HOODSCAN keeps a registry of leading NFT collections on Robinhood Chain, compiles directories of holders from chain records, and opens conversation between holders over XMTP. A Pass, a membership NFT in four classes, governs room access.">
-<link rel="stylesheet" href="css/style.css?v=22">
+<link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body>
 <header class="nav">
@@ -49,10 +49,41 @@
 <main class="wrap">
   <div class="hero">
     <div class="hero-bg" aria-hidden="true">
-      <div class="hero-art"></div>
-      <div class="hero-glow"></div>
+      <div class="plate-frame"><i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i></div>
+      <div class="plate-strip"><span>PLATE Nº 01</span><span>SCANNER · DIRECTORY · HOLDER CHAT</span><span id="plate-date">DAILY READING</span></div>
+      <div class="desk" id="hero-desk">
+        <section class="panel panel-scan">
+          <header><span class="p-tag">01 / SCANNER</span><span class="p-live"><i></i>READING CHAIN</span></header>
+          <div class="scan-name" id="scan-name">StonkBrokers</div>
+          <div class="scan-contract mono" id="scan-contract">0x539c…abf0</div>
+          <dl class="scan-fields">
+            <div><dt>SUPPLY</dt><dd id="scan-supply">4,444</dd></div>
+            <div><dt>HOLDERS</dt><dd id="scan-holders">654</dd></div>
+            <div><dt>TRANSFERS</dt><dd id="scan-transfers">10,537</dd></div>
+          </dl>
+          <ul class="scan-checks">
+            <li class="on">ERC-721 verified</li>
+            <li class="on">Supply read on chain</li>
+            <li id="scan-admit">Entered in registry</li>
+          </ul>
+          <div class="scan-beamline"></div>
+        </section>
+        <section class="panel panel-dir">
+          <header><span class="p-tag">02 / HOLDER DIRECTORY</span><span class="p-count" id="dir-count">654 HOLDERS</span></header>
+          <ul class="dir-rows" id="dir-rows"></ul>
+        </section>
+        <section class="panel panel-chat">
+          <header><span class="p-tag">03 / HOLDER ROOM · XMTP</span><span class="p-room" id="chat-room">STONKBROKERS ROOM</span></header>
+          <div class="chat-msgs" id="chat-msgs"></div>
+          <div class="chat-typing"><span></span><span></span><span></span><em>holder writing</em></div>
+        </section>
+        <figure class="hero-specimen">
+          <img src="img/pass-zero.webp" alt="" width="512" height="640">
+          <figcaption><span>PASS · ZERO</span><span>EDITION 88</span></figcaption>
+          <span class="plate-stamp" id="pass-stamp">ROOM ACCESS OPEN</span>
+        </figure>
+      </div>
       <div class="hero-veil"></div>
-      <canvas id="hero-canvas"></canvas>
       <div class="hero-grain"></div>
     </div>
     <p class="eyebrow">ROBINHOOD CHAIN · CHAIN ID 4663 · REGISTRY OF COLLECTIONS</p>
@@ -252,7 +283,7 @@
 <script src="js/scanner.js?v=3"></script>
 <script src="js/site.js?v=2"></script>
 <script src="js/snapshot.js?v=1"></script>
-<script src="js/home.js?v=8"></script>
+<script src="js/home.js?v=9"></script>
 <script src="js/discover.js?v=2"></script>
 <button class="demo-fab" id="demo-fab" aria-haspopup="dialog">Try demo</button>
 <div class="demo-panel" id="demo-panel" role="dialog" aria-label="HOODSCAN demo chat" hidden>
