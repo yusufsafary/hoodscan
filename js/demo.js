@@ -155,7 +155,7 @@
     { keys: ["pass", "class", "signal", "echo", "phantom", "zero", "edition"],
       text: "Pass is a membership card in an edition of 1,111: SIGNAL 611 opens one held collection room, ECHO 333 opens three, PHANTOM 123 opens ten, ZERO 44 opens every tracked room plus a founding badge." },
     { keys: ["mint", "price", "cost", "buy", "opensea", "gtd", "free"],
-      text: "Mint opens on OpenSea through SeaDrop, status Upcoming. A free GTD stage runs for Mutant Lab holders; a paid public stage follows. Reading a registry stays free for everyone, Pass or none." },
+      text: "Mint opens on OpenSea through SeaDrop, status Upcoming. A free GTD stage runs first; a paid public stage follows. Reading a registry stays free for everyone, Pass or none." },
     { keys: ["discover", "wallet", "connect", "holdings", "balance"],
       text: "Discover connects a wallet and reads balances across every registry contract in seconds. Holdings appear one by one, with a room beside each holding. Nothing moves and nothing signs beyond connection." },
     { keys: ["chat", "room", "xmtp", "message", "dm", "talk"],
