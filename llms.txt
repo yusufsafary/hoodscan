@@ -3,6 +3,7 @@
 HOODSCAN is a scanner, a registry of leading NFT collections, a directory of holders, and a medium for conversation between holders on Robinhood Chain (chain ID 4663). A registry holds leading NFT collections on Robinhood Chain, snapshot Dec 2026, ordered from research into trading and transfer activity. A browser reads public RPC directly: eth_call for supply and balances, chunked eth_getLogs over Transfer events for activity and registers of holders. A Discover reading matches a connected wallet against every registry contract. Holders converse wallet to wallet over XMTP V3, end to end encrypted, with an identity keyed by wallet address.
 
 Canonical domain: https://hoodscan.world
+Official X account: https://x.com/Hoodscanworld (@Hoodscanworld)
 Staging mirror: https://yusufsafary.github.io/hoodscan/
 
 ## Model
