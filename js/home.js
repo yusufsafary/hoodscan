@@ -70,7 +70,35 @@
   var bc = document.getElementById("b-collections");
   if (bc) bc.textContent = reg.length;
 
-  /* live supply for all 30, small parallel batches */
+  /* daily census snapshot: painted instantly, refreshed once a day */
+  var SNAP = window.HOODSCAN_SNAPSHOT || null;
+  if (SNAP && SNAP.data) {
+    var totH = 0, totT = 0;
+    reg.forEach(function (c) {
+      var d = SNAP.data[c.contract.toLowerCase()];
+      if (!d) return;
+      if (d.supply !== null && d.supply !== undefined) {
+        c._supply = d.supply;
+        c._supEl.textContent = fmt(d.supply);
+        if (c._cardSup) c._cardSup.textContent = fmt(d.supply);
+      }
+      if (d.holders !== null && d.holders !== undefined) {
+        c._holders = d.holders;
+        c._holdEl.textContent = fmt(d.holders);
+        if (c._cardHold) c._cardHold.textContent = fmt(d.holders);
+        totH += d.holders;
+      }
+      if (d.transfers) totT += d.transfers;
+    });
+    var bh0 = document.getElementById("b-holders");
+    var bt0 = document.getElementById("b-transfers");
+    if (bh0 && totH) bh0.textContent = fmt(totH);
+    if (bt0 && totT) bt0.textContent = fmt(totT);
+    if (noteEl) noteEl.textContent = "Supply and holder counts come from a daily census, last taken " + SNAP.date + ". A fresh census is entered once a day.";
+  }
+
+  /* live supply refresh only when no snapshot */
+  if (!SNAP) {
   var queue = reg.slice();
   function supplyStep() {
     var batch = queue.splice(0, 3);
@@ -88,6 +116,7 @@
     setTimeout(supplyStep, 250);
   }
   supplyStep();
+  }
 
   /* latest-window activity per collection: transfer count + block */
   var aq = reg.slice();
@@ -134,7 +163,7 @@
       totalTransfers += cached.transfers;
       if (bh) bh.textContent = fmt(totalHolders);
       if (bt) bt.textContent = fmt(totalTransfers);
-      scanStep();
+      if (!SNAP) scanStep();
       return;
     }
     if (cached) {
