@@ -7,7 +7,7 @@
 <meta name="description" content="HOODSCAN keeps a registry of leading NFT collections on Robinhood Chain, compiles directories of holders from chain records, and opens conversation between holders over XMTP. A Pass, a membership NFT in four classes, governs room access.">
 <meta name="theme-color" content="#060f0a">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
 <header class="nav">
@@ -47,6 +47,16 @@
     </div>
     <div class="ruler"><span></span></div>
 
+    <figure class="specimen-plate" aria-label="HOODSCAN Pass classes">
+      <div class="plate-head"><span>PASS SPECIMENS</span><span>EDITION 1,111</span></div>
+      <div class="plate-grid">
+        <div class="plate-cell"><img src="img/pass-signal.webp" alt="SIGNAL Pass artwork" width="512" height="640"><span>SIGNAL · 611</span></div>
+        <div class="plate-cell"><img src="img/pass-echo.webp" alt="ECHO Pass artwork" width="512" height="640"><span>ECHO · 333</span></div>
+        <div class="plate-cell"><img src="img/pass-phantom.webp" alt="PHANTOM Pass artwork" width="512" height="640"><span>PHANTOM · 123</span></div>
+        <div class="plate-cell"><img src="img/pass-zero.webp" alt="ZERO Pass artwork" width="512" height="640"><span>ZERO · 44</span></div>
+      </div>
+      <figcaption>Four classes, read by hood, visor, and chest emblem. Width of room access follows class.</figcaption>
+    </figure>
     <div class="stage">
       <canvas id="radar" aria-hidden="true"></canvas>
       <div class="cards" id="cards"></div>
@@ -103,15 +113,21 @@
     <div class="sec-head"><h2>Registry. Discover. Conversation.</h2><span class="tag">HOW HOODSCAN PROCEEDS</span></div>
     <p class="sec-sub">Three movements, each verifiable in a browser.</p>
     <div class="steps">
-      <div class="step"><p class="n">STEP 01</p><h3>Registry</h3><p>Begin at a board. Choose any collection and read supply, holders, and recent transfers, all taken from chain in a browser.</p></div>
-      <div class="step"><p class="n">STEP 02</p><h3>Discover</h3><p>Connect a wallet. A balance reading across registry contracts shows which collections a wallet holds. No forms, no accounts, no custody.</p></div>
-      <div class="step"><p class="n">STEP 03</p><h3>Conversation</h3><p>Write to any holder by DM over XMTP. Rooms open to holders of a HOODSCAN Pass; sell a token and room access closes at once.</p></div>
+      <div class="step"><img class="step-art" src="img/pass-signal.webp" alt="" width="512" height="640"><p class="n">STEP 01</p><h3>Registry</h3><p>Begin at a board. Choose any collection and read supply, holders, and recent transfers, all taken from chain in a browser.</p></div>
+      <div class="step"><img class="step-art" src="img/pass-echo.webp" alt="" width="512" height="640"><p class="n">STEP 02</p><h3>Discover</h3><p>Connect a wallet. A balance reading across registry contracts shows which collections a wallet holds. No forms, no accounts, no custody.</p></div>
+      <div class="step"><img class="step-art" src="img/pass-zero.webp" alt="" width="512" height="640"><p class="n">STEP 03</p><h3>Conversation</h3><p>Write to any holder by DM over XMTP. Rooms open to holders of a HOODSCAN Pass; sell a token and room access closes at once.</p></div>
     </div>
   </section>
 
   <section class="blk rv" data-idx="05 / PASS">
     <div class="sec-head"><h2>HOODSCAN Pass, a membership card bound to holdings</h2><span class="tag">MINT UPCOMING</span></div>
     <p class="sec-sub">Without a Pass, HOODSCAN remains open for reading alone: boards and directories stay public for everyone. A Pass binds holdings across tracked collections into one membership and opens room chat, width set by class: SIGNAL one held collection, ECHO three, PHANTOM ten, ZERO every tracked collection. An edition stands locked at 1,111. Mint opens on OpenSea, and Mutant Lab holders hold a free GTD claim.</p>
+    <div class="pass-cards">
+      <div class="pass-card"><img src="img/pass-signal.webp" alt="SIGNAL Pass" width="512" height="640"><b>SIGNAL</b><span>611 pieces · 1 room</span></div>
+      <div class="pass-card"><img src="img/pass-echo.webp" alt="ECHO Pass" width="512" height="640"><b>ECHO</b><span>333 pieces · 3 rooms</span></div>
+      <div class="pass-card"><img src="img/pass-phantom.webp" alt="PHANTOM Pass" width="512" height="640"><b>PHANTOM</b><span>123 pieces · 10 rooms</span></div>
+      <div class="pass-card"><img src="img/pass-zero.webp" alt="ZERO Pass" width="512" height="640"><b>ZERO</b><span>44 pieces · every room</span></div>
+    </div>
     <a class="btn" href="pass">Examine Pass classes</a>
   </section>
   <section class="blk rv" data-idx="06 / DEMO" id="demo">
