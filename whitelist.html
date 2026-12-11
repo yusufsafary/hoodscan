@@ -18,9 +18,9 @@
 <meta name="twitter:image" content="https://hoodscan.world/img/og.png?v=2">
 <meta property="og:title" content="Whitelist · HOODSCAN Pass GTD and Whitelist">
 <meta property="og:description" content="HOODSCAN Pass whitelist: 444 GTD seats free, 888 whitelist seats, 890 public seats, edition of 2,222 on Robinhood Chain. Complete four tasks and enter a wallet.">
-<link rel="stylesheet" href="css/style.css?v=31">
+<link rel="stylesheet" href="css/style.css?v=32">
 </head>
-<body>
+<body class="wl-page">
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="./"><img src="img/logo.svg?v=2" width="34" height="34" alt="HOODSCAN mark">HOODSCAN<small>SCAN</small></a>
@@ -30,45 +30,61 @@
   </div>
   <nav class="mmenu"><a href="./">Home</a><a href="collection">Collection</a><a href="chat">Chat</a><a href="pass">Pass</a><a href="whitelist" class="on">Whitelist</a><a href="tokenomics">Tokenomics</a><a href="docs">Docs</a><a href="whitepaper">Whitepaper</a><a href="about">About</a></nav>
 </header>
-<main class="wrap">
-  <div class="page-head">
-    <p class="eyebrow">HOODSCAN PASS · GTD · WHITELIST · PUBLIC</p>
-    <h1>2,222 Passes. <em>Three doors in.</em></h1>
-    <p class="lede">An edition of 2,222 HOODSCAN Pass NFTs opens in three stages on Robinhood Chain. GTD seats mint free with a guaranteed place. Whitelist seats follow, then a public stage for everyone else. Complete four tasks below and enter a wallet for whitelist consideration.</p>
-  </div>
-
-  <section class="blk" data-idx="ALLOCATION" style="margin-top:34px">
-    <div class="sec-head"><h2>Allocation</h2><span class="tag">EDITION LOCKED AT 2,222</span></div>
-    <div class="alloc-grid">
-      <article class="alloc-card alloc-gtd">
-        <img src="img/pass-zero.webp" alt="ZERO Pass artwork" width="512" height="640">
-        <div class="alloc-body"><span class="alloc-tag">GTD · FREE</span><b>444</b><p>Guaranteed seats. A GTD wallet mints free during a GTD window, no race, no fee beyond gas.</p></div>
-      </article>
-      <article class="alloc-card">
-        <img src="img/pass-echo.webp" alt="ECHO Pass artwork" width="512" height="640">
-        <div class="alloc-body"><span class="alloc-tag">WHITELIST</span><b>888</b><p>Whitelist seats at a whitelist price, first come within a whitelist stage. Entry runs through tasks below.</p></div>
-      </article>
-      <article class="alloc-card">
-        <img src="img/pass-signal.webp" alt="SIGNAL Pass artwork" width="512" height="640">
-        <div class="alloc-body"><span class="alloc-tag">PUBLIC</span><b>890</b><p>Public seats at a public price, open to every wallet once earlier stages close.</p></div>
-      </article>
+<main class="wrap wl-main">
+  <section class="wl-hero">
+    <div class="wl-hero-copy">
+      <p class="eyebrow">HOODSCAN PASS · WHITELIST OPEN</p>
+      <h1>2,222 Passes.<br><em>Three doors in.</em></h1>
+      <p class="lede">GTD seats mint free. Whitelist seats follow, first come. Public seats close an edition of 2,222 on Robinhood Chain.</p>
+      <a class="btn btn-lime wl-hero-cta" href="#entry">Enter whitelist</a>
     </div>
-    <p class="board-note">Classes stand across all stages: SIGNAL 1,222, ECHO 666, PHANTOM 246, ZERO 88. One Pass per wallet in GTD and whitelist stages.</p>
+    <figure class="wl-specimens" aria-label="HOODSCAN Pass classes">
+      <div class="wl-spec"><img src="img/pass-signal.webp" alt="SIGNAL Pass artwork" width="512" height="640"><figcaption><span>SIGNAL</span><b>1,222</b></figcaption></div>
+      <div class="wl-spec"><img src="img/pass-echo.webp" alt="ECHO Pass artwork" width="512" height="640"><figcaption><span>ECHO</span><b>666</b></figcaption></div>
+      <div class="wl-spec"><img src="img/pass-phantom.webp" alt="PHANTOM Pass artwork" width="512" height="640"><figcaption><span>PHANTOM</span><b>246</b></figcaption></div>
+      <div class="wl-spec wl-spec-zero"><img src="img/pass-zero.webp" alt="ZERO Pass artwork" width="512" height="640"><figcaption><span>ZERO</span><b>88</b></figcaption></div>
+    </figure>
   </section>
 
-  <section class="blk rv" data-idx="TASKS">
-    <div class="sec-head"><h2>Whitelist tasks</h2><span class="tag">FOUR STEPS · ONE WALLET</span></div>
-    <p class="sec-sub">Complete every task, then submit a form. Entries with a missing task, a duplicate wallet, or a duplicate X account are set aside during a final cleaning pass.</p>
-    <ol class="task-list">
-      <li><span class="task-n">01</span><div><h3>Follow on X</h3><p>Follow <a href="https://x.com/Hoodscanworld" target="_blank" rel="noopener">@Hoodscanworld</a> on X, official HOODSCAN account, then enter an X username in a form below.</p></div></li>
-      <li><span class="task-n">02</span><div><h3>Like and repost</h3><p>Like and repost a pinned whitelist post from <a href="https://x.com/Hoodscanworld" target="_blank" rel="noopener">@Hoodscanworld</a> on X.</p></div></li>
-      <li><span class="task-n">03</span><div><h3>Comment with a wallet</h3><p>Comment on a pinned @Hoodscanworld post, then paste a comment link into a form below.</p></div></li>
-      <li><span class="task-n">04</span><div><h3>Enter a wallet</h3><p>Enter a Robinhood Chain wallet address. A whitelist seat binds to exactly one wallet.</p></div></li>
+  <section class="wl-alloc" aria-label="Allocation">
+    <article>
+      <span class="wl-alloc-tag">GTD · FREE</span>
+      <b>444</b>
+      <p>Guaranteed seats. Mint free, no race.</p>
+    </article>
+    <article>
+      <span class="wl-alloc-tag">WHITELIST · FCFS</span>
+      <b>888</b>
+      <p>First come within a whitelist stage. Entry below.</p>
+    </article>
+    <article>
+      <span class="wl-alloc-tag">PUBLIC</span>
+      <b>890</b>
+      <p>Open to every wallet once earlier stages close.</p>
+    </article>
+  </section>
+  <p class="wl-note">One Pass per wallet in GTD and whitelist stages. Classes stand across all stages.</p>
+
+  <section class="wl-tasks rv" aria-label="Whitelist tasks">
+    <div class="wl-sec-head">
+      <h2>Four tasks.<br>One wallet.</h2>
+      <p>Entries with a missing task, a duplicate wallet, or a duplicate X account are set aside during a final cleaning pass.</p>
+    </div>
+    <ol class="wl-task-list">
+      <li><span>01</span><div><h3>Follow on X</h3><p>Follow <a href="https://x.com/Hoodscanworld" target="_blank" rel="noopener">@Hoodscanworld</a>, official HOODSCAN account.</p></div></li>
+      <li><span>02</span><div><h3>Like and repost</h3><p>Like and repost a pinned whitelist post from <a href="https://x.com/Hoodscanworld" target="_blank" rel="noopener">@Hoodscanworld</a>.</p></div></li>
+      <li><span>03</span><div><h3>Comment</h3><p>Comment on a pinned <a href="https://x.com/Hoodscanworld" target="_blank" rel="noopener">@Hoodscanworld</a> post. Keep a comment link ready.</p></div></li>
+      <li><span>04</span><div><h3>Enter a wallet</h3><p>A Robinhood Chain wallet address. One seat binds to exactly one wallet.</p></div></li>
     </ol>
   </section>
 
-  <section class="blk rv" data-idx="ENTRY">
-    <div class="sec-head"><h2>Enter whitelist</h2><span class="tag">FORM · ONE ENTRY PER WALLET</span></div>
+  <section class="wl-entry" id="entry" aria-label="Enter whitelist">
+    <div class="wl-entry-copy">
+      <p class="eyebrow">ENTRY</p>
+      <h2>Claim a<br>whitelist seat.</h2>
+      <p>Submission records an entry for review. A seat is confirmed only once a final whitelist is published.</p>
+      <p class="wl-warn">Never send funds to any address claiming a HOODSCAN mint ahead of notice on this site.</p>
+    </div>
     <form id="wl-form" class="wl-form" novalidate>
       <label>X username<input name="x_username" type="text" placeholder="@yourhandle" autocomplete="off" autocapitalize="off" required></label>
       <label>Comment link<input name="comment_link" type="url" placeholder="https://x.com/..." autocomplete="off" autocapitalize="off" required></label>
@@ -76,7 +92,6 @@
       <button class="btn btn-lime wl-submit" type="submit">Submit whitelist entry</button>
       <p class="wl-status" id="wl-status" role="status"></p>
     </form>
-    <p class="board-note">Submission records an entry for review; a seat is confirmed only once a final whitelist is published. Never send funds to any address claiming a HOODSCAN mint ahead of notice on this site.</p>
   </section>
 </main>
 
