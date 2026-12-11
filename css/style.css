@@ -498,3 +498,30 @@ td.rank{font-weight:700;color:var(--lime)}
   .eco-item:nth-child(n+3){border-top:1px solid rgba(233,229,211,.1)}
   .eco-row-2 .eco-item:nth-child(n+3){border-top:none}
 }
+
+/* whitelist page */
+.alloc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.alloc-card{border:1px solid rgba(233,229,211,.14);border-radius:18px;overflow:hidden;background:var(--ink2)}
+.alloc-card img{width:100%;height:190px;object-fit:cover;object-position:top;display:block}
+.alloc-gtd{border-color:rgba(200,255,30,.55);box-shadow:0 0 0 1px rgba(200,255,30,.25),0 18px 40px rgba(0,0,0,.4)}
+.alloc-body{padding:18px}
+.alloc-tag{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.18em;color:var(--lime)}
+.alloc-body b{display:block;font-size:44px;line-height:1.05;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.alloc-body p{color:var(--mut);font-size:14px;line-height:1.6}
+.task-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.task-list li{display:flex;gap:16px;align-items:flex-start;border:1px solid rgba(233,229,211,.12);border-radius:16px;padding:18px;background:rgba(10,23,16,.6)}
+.task-n{font-family:'Space Mono',monospace;font-weight:700;color:var(--lime);font-size:15px;border:1px solid rgba(200,255,30,.5);border-radius:50%;width:42px;height:42px;flex:none;display:flex;align-items:center;justify-content:center}
+.task-list h3{font-size:17px;margin-bottom:4px}
+.task-list p{color:var(--mut);font-size:14px;line-height:1.6}
+.task-list a{color:var(--lime)}
+.wl-form{display:flex;flex-direction:column;gap:14px;max-width:560px;margin-top:8px}
+.wl-form label{display:flex;flex-direction:column;gap:8px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.wl-form input{background:var(--ink2);border:1px solid rgba(233,229,211,.2);border-radius:12px;padding:15px 16px;color:#e8e4d2;font-size:15px;font-family:'Space Mono',monospace}
+.wl-form input:focus{outline:none;border-color:var(--lime)}
+.wl-submit{height:54px;font-size:15px}
+.wl-status{font-size:14px;color:var(--lime);min-height:20px}
+@media(max-width:640px){
+  .alloc-grid{grid-template-columns:1fr}
+  .alloc-card img{height:170px}
+  .alloc-body b{font-size:38px}
+}
