@@ -525,3 +525,13 @@ td.rank{font-weight:700;color:var(--lime)}
   .alloc-card img{height:170px}
   .alloc-body b{font-size:38px}
 }
+
+/* no floating menu: clean top bar + full menu panel */
+.bnav,.demo-fab{display:none!important}
+@media(max-width:640px){
+  body{padding-bottom:0!important}
+  .mmenu{padding:10px 18px 18px}
+  .mmenu a{display:flex;align-items:center;justify-content:space-between;padding:15px 4px;font-size:17px;font-weight:700;border-bottom:1px solid rgba(233,229,211,.1)}
+  .mmenu a:last-child{border-bottom:none}
+  .mmenu a:after{content:"→";color:var(--lime);font-family:'Space Mono',monospace}
+}
