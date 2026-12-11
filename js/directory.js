@@ -1,5 +1,5 @@
 /* HOODSCAN directory: a full census of holders with honest progress
-   for a live collection (Mutant Lab), plus registry cards below. */
+   for a live collection (StonkBrokers), plus registry cards below. */
 (function () {
   var reg = (window.HOOD_REGISTRY || []).slice().sort(function (a, b) { return a.rank - b.rank; });
   var live = reg.filter(function (c) { return c.status === "live" && c.contract; })[0];
@@ -49,7 +49,7 @@
     document.getElementById("d-transfers").textContent = fmt(DIR.transfers);
     document.getElementById("d-head").textContent = fmt(DIR.head);
     document.getElementById("dir-note").textContent =
-      "Daily census of " + DIR.date + ". " + fmt(DIR.holders.length) + " wallets hold Mutant Lab, ordered by holdings. A fresh census is entered once a day.";
+      "Daily census of " + DIR.date + ". " + fmt(DIR.holders.length) + " wallets hold StonkBrokers, ordered by holdings. A fresh census is entered once a day.";
     body.innerHTML = "";
     DIR.holders.forEach(function (h, i) {
       var tr = document.createElement("tr");
