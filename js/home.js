@@ -296,9 +296,24 @@
   var reg = (window.HOOD_REGISTRY || []).slice(0, 6);
   var snap = (window.HOODSCAN_SNAPSHOT || {}).data || {};
   var dateEl = document.getElementById("plate-date");
-  if (dateEl && window.HOODSCAN_SNAPSHOT) dateEl.textContent = "DAILY READING · " + window.HOODSCAN_SNAPSHOT.date;
+  if (dateEl && window.HOODSCAN_SNAPSHOT) dateEl.textContent = "CENSUS · " + window.HOODSCAN_SNAPSHOT.date;
   var fmt = function (n) { return n == null ? "···" : n.toLocaleString("en-US"); };
   var short = function (a) { return a.slice(0, 6) + "…" + a.slice(-4); };
+
+
+  /* proof ledger under hero buttons: totals from registry + census */
+  (function () {
+    var regAll = window.HOOD_REGISTRY || [], holders = 0, transfers = 0, counted = 0;
+    regAll.forEach(function (c) {
+      var d = snap[c.contract.toLowerCase()];
+      if (d) { counted++; holders += d.holders || 0; transfers += d.transfers || 0; }
+    });
+    var set = function (id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+    set("proof-collections", fmt(counted || regAll.length));
+    set("proof-holders", fmt(holders));
+    set("proof-transfers", fmt(transfers));
+    if (window.HOODSCAN_SNAPSHOT) set("proof-date", window.HOODSCAN_SNAPSHOT.date);
+  })();
 
   /* holder directory: real StonkBrokers census rows, escrow excluded */
   var holders = [
