@@ -423,3 +423,35 @@
   }
   start();
 })();
+
+/* v24: method stations + pass specimen explorer */
+(function(){
+  var steps=[].slice.call(document.querySelectorAll('#method-steps .step'));
+  var fill=document.getElementById('method-fill');
+  function activate(i){
+    steps.forEach(function(s,j){s.classList.toggle('on',i===j)});
+    if(fill) fill.style.transform='scaleX('+(i+1)+') translateX('+(i*100)+'%)';
+  }
+  steps.forEach(function(s,i){
+    s.addEventListener('click',function(){activate(i)});
+    s.addEventListener('mouseenter',function(){activate(i)});
+    s.addEventListener('focus',function(){activate(i)});
+  });
+  if(steps.length) activate(0);
+  var cards=[].slice.call(document.querySelectorAll('.pass-card[data-class]'));
+  var reading=document.getElementById('pass-reading');
+  var notes={SIGNAL:'SIGNAL specimen: 1,222 pieces. Room width one held collection. Entry class, hood black, visor lime.',
+    ECHO:'ECHO specimen: 666 pieces. Room width three held collections. Teal hood, waveform visor.',
+    PHANTOM:'PHANTOM specimen: 246 pieces. Room width ten held collections. Pale ash hood, ghost layers.',
+    ZERO:'ZERO specimen: 88 pieces, grail class. Every tracked room open. Gold trim, circuit visor.'};
+  function pick(c){
+    cards.forEach(function(x){x.classList.toggle('sel',x===c)});
+    if(reading) reading.textContent=notes[c.dataset.class]||'';
+  }
+  cards.forEach(function(c){
+    c.addEventListener('click',function(){pick(c)});
+    c.addEventListener('mouseenter',function(){pick(c)});
+    c.addEventListener('focus',function(){pick(c)});
+  });
+  if(cards.length) pick(cards[3]);
+})();
