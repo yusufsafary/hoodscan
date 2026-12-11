@@ -8,7 +8,7 @@ Staging mirror: https://yusufsafary.github.io/hoodscan/
 ## Model
 
 - Without a HOODSCAN Pass, HOODSCAN is open for reading alone: boards and directories stay public for everyone.
-- HOODSCAN Pass is a membership NFT in an edition of 1,111: SIGNAL 611, ECHO 333, PHANTOM 123, ZERO 44.
+- HOODSCAN Pass is a membership NFT in an edition of 2,222: SIGNAL 1,222, ECHO 666, PHANTOM 246, ZERO 88.
 - A Pass binds holdings across tracked collections into one membership and opens room conversation by class width: SIGNAL one held collection, ECHO three, PHANTOM ten, ZERO every tracked collection, with a founding member badge.
 - Each tracked collection holds one room for conversation, constituted automatically. A room asks for a Pass together with a corresponding collection holding. Holdings are read again at every visit; sell a token or a Pass and corresponding access closes at once.
 - Pass mint status: Upcoming on OpenSea (SeaDrop). A GTD stage is free. No Pass contract address exists yet.
