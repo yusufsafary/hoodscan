@@ -435,3 +435,19 @@ td.rank{font-weight:700;color:var(--lime)}
 @media (prefers-reduced-motion: reduce){
   .ticker-track,.specimen-plate:after,.live-dot:before{animation:none}
 }
+
+/* hero + page-head artwork backgrounds, busy sections everywhere */
+.hero{margin:0 -18px;padding:34px 18px 10px;background:linear-gradient(180deg,rgba(7,18,12,.22),rgba(7,18,12,.72) 75%,#07120c),url('../img/hero-bg.webp') 78% 12%/cover no-repeat;border-bottom:1px solid rgba(200,255,30,.22)}
+@media(min-width:860px){.hero{margin:0 -20px;padding:48px 20px 14px}}
+.page-head{margin:0 -18px;padding:36px 18px 30px;background:linear-gradient(180deg,rgba(7,18,12,.22),rgba(7,18,12,.75) 78%,#07120c),url('../img/hero-bg.webp') 78% 15%/cover no-repeat;border-bottom:1px solid rgba(200,255,30,.22)}
+@media(min-width:860px){.page-head{margin:0 -20px;padding:52px 20px 36px}}
+.blk{background:repeating-linear-gradient(0deg,transparent 0 46px,rgba(233,229,211,.03) 46px 47px),radial-gradient(ellipse 70% 40% at 85% 0%,rgba(200,255,30,.05),transparent 70%)}
+.card,.step,.room-card,.dir-card{box-shadow:0 14px 34px rgba(0,0,0,.35)}
+
+/* hero bg scale fix */
+.hero{background:linear-gradient(90deg,rgba(7,18,12,.88) 30%,rgba(7,18,12,.45) 75%,rgba(7,18,12,.25)),linear-gradient(180deg,transparent 55%,#07120c),url('../img/hero-bg.webp') right top/auto 560px no-repeat}
+.page-head{background:linear-gradient(90deg,rgba(7,18,12,.88) 30%,rgba(7,18,12,.45) 75%,rgba(7,18,12,.25)),linear-gradient(180deg,transparent 55%,#07120c),url('../img/hero-bg.webp') right top/auto 460px no-repeat}
+@media(max-width:640px){
+  .hero{background:linear-gradient(180deg,rgba(7,18,12,.55),rgba(7,18,12,.85) 70%,#07120c),url('../img/hero-bg.webp') 82% top/auto 430px no-repeat}
+  .page-head{background:linear-gradient(180deg,rgba(7,18,12,.55),rgba(7,18,12,.88) 72%,#07120c),url('../img/hero-bg.webp') 82% top/auto 380px no-repeat}
+}
