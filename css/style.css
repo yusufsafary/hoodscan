@@ -661,3 +661,116 @@ td.rank{font-weight:700;color:var(--lime)}
   .desk,.hero-specimen{transform:none}
   .cmsg{animation:none}
 }
+
+/* v24 section blocking: census archive plates, open ledger, specimen frames.
+   Each homepage section gets a distinct composition tied to product work:
+   census strip, registry ledger, discover reading desk, movement log,
+   method rail, pass specimen cabinet, demo room, colophon footer. */
+:root{--gold:#e8c15a;--teal:#2dd4bf;--ash:#d6d3c4}
+main.wrap{counter-reset:plate}
+section.blk{border-top:none;margin-top:0;padding:64px 0 56px;background:none}
+section.blk::before{content:attr(data-idx);top:26px;right:0;color:var(--lime);font-weight:700}
+section.blk::after{content:"";position:absolute;top:52px;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--lime) 0 64px,var(--line) 64px)}
+.sec-head h2{font-size:clamp(30px,5.4vw,46px);letter-spacing:-.02em;max-width:18ch}
+.sec-head .tag{border:1px solid rgba(200,255,30,.45);padding:5px 10px;border-radius:3px;transform:rotate(-1deg)}
+.sec-sub{font-size:16px;line-height:1.65}
+
+/* census strip: ledger band with oversized figures */
+.board{border-radius:4px;border-color:rgba(233,229,211,.28);box-shadow:0 24px 50px -34px #000}
+.board .cell{background:linear-gradient(180deg,rgba(200,255,30,.05),transparent 55%),var(--ink2);padding:22px 20px;position:relative}
+.board .cell::before{content:"";position:absolute;top:0;left:20px;width:34px;height:3px;background:var(--lime)}
+.board .cell b{font-size:clamp(26px,4vw,38px);letter-spacing:-.02em}
+.board .cell span{line-height:1.6;display:block;margin-top:6px}
+.ticker{margin-top:0;border-block:1px dashed rgba(200,255,30,.4);background:transparent}
+
+/* registry: open ledger, rank as accession number */
+#board .tbl-wrap{border:none;border-radius:0;background:transparent;overflow:visible}
+#board table{min-width:0}
+#board th{border-bottom:2px solid rgba(200,255,30,.5);padding:10px 12px}
+#board td{border-bottom:1px solid rgba(233,229,211,.1);padding:15px 12px}
+#board td.rank{font-family:'Space Mono',monospace;font-size:22px}
+#board td.rank::before{content:"Nº ";font-size:10px;color:var(--faint);letter-spacing:.1em}
+#board .cname{font-size:17px}
+.board-tools input{border-radius:4px;background:rgba(233,229,211,.04)}
+.chip{border-radius:4px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.board-note{border-left:3px solid var(--lime);padding-left:14px;max-width:72ch}
+
+/* discover: reading desk, rows as ledger entries */
+.reading-plate{border-radius:4px;border-color:rgba(233,229,211,.3);padding:22px;background:linear-gradient(180deg,rgba(45,212,191,.05),transparent 50%),var(--ink2)}
+.reading-row{border-radius:4px;border-left:3px solid rgba(200,255,30,.55);transition:transform .3s var(--ease-strong),border-color .2s ease-out,background .2s ease-out}
+.reading-row:nth-child(2){border-left-color:var(--teal)}
+.reading-row:nth-child(3){border-left-color:var(--ash)}
+.reading-row:nth-child(4){border-left-color:var(--gold)}
+@media(hover:hover){.reading-row:hover{transform:translateX(6px);background:rgba(200,255,30,.06)}}
+.reading-row em{border-radius:3px;transform:rotate(-2deg)}
+#disc-btn{min-height:56px;border-radius:4px;font-size:14px}
+.status{border-radius:4px}
+
+/* activity: movement log with ruled margin */
+.feed{border-left:1px solid rgba(200,255,30,.35);padding-left:18px;position:relative}
+.frow{padding:14px 4px;border-bottom:1px solid rgba(233,229,211,.1)}
+.frow .kind{border-radius:3px;transform:rotate(-1.5deg)}
+@media(hover:hover){.frow:hover{background:rgba(233,229,211,.03)}}
+
+/* method: work rail, steps as stations */
+.steps{position:relative;gap:18px}
+.method-rail{display:none}
+.step{border-radius:4px;background:linear-gradient(180deg,rgba(233,229,211,.04),transparent),var(--ink2);padding:0 0 22px;overflow:hidden;cursor:pointer;transition:transform .35s var(--ease-strong),border-color .25s ease-out,opacity .25s ease-out;opacity:.72}
+.step .step-art{border-radius:0;border:none;border-bottom:1px solid var(--line);height:180px;margin-bottom:18px;filter:saturate(.85)}
+.step .n,.step h3,.step p{padding:0 20px}
+.step h3{font-size:24px}
+.step.on{opacity:1;border-color:rgba(200,255,30,.7);transform:translateY(-6px)}
+.step.on .n::after{content:" · READING";color:var(--paper)}
+.step:active{transform:scale(.97)}
+@media(min-width:820px){
+  .method-rail{display:block;position:absolute;left:4%;right:4%;top:-14px;height:2px;background:rgba(233,229,211,.14)}
+  .method-rail i{display:block;height:100%;width:33%;background:var(--lime);transition:transform .5s var(--ease-strong);transform-origin:left}
+}
+
+/* pass: specimen cabinet, selectable classes */
+.pass-cards{gap:16px}
+.pass-card{appearance:none;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:10px 10px 16px;border-radius:4px;background:var(--ink2);transition:transform .35s var(--ease-strong),border-color .25s ease-out,box-shadow .35s ease-out}
+.pass-card img{border-radius:2px;outline:1px solid rgba(233,229,211,.16);outline-offset:4px}
+.pass-card b{font-size:17px;margin-top:16px}
+.pass-card.sel{border-color:var(--lime);transform:translateY(-8px);box-shadow:0 28px 50px -30px rgba(200,255,30,.45)}
+.pass-card[data-class="ZERO"].sel{border-color:var(--gold);box-shadow:0 28px 50px -30px rgba(232,193,90,.5)}
+.pass-card:active{transform:scale(.97)}
+.pass-reading{font-family:'Space Mono',monospace;font-size:13px;line-height:1.7;color:var(--lime);border:1px dashed rgba(200,255,30,.45);border-radius:4px;padding:14px 16px;margin:6px 0 20px;min-height:52px}
+
+/* demo: room as framed plate */
+.demo-stage{border-radius:4px;border-color:rgba(233,229,211,.3)}
+.demo-bar{background:rgba(200,255,30,.06)}
+.demo-badge{border-radius:3px;transform:rotate(-2deg)}
+.room-tab{border-radius:4px;font-family:'Space Mono',monospace;font-size:12px}
+.tour-steps span{border-radius:3px}
+
+/* specimen plate in hero: cabinet strip */
+.specimen-plate{border-radius:4px}
+.plate-cell img{border-radius:2px}
+.eco-strip{border-radius:4px}
+
+/* footer colophon */
+footer{margin-top:40px;border-top:2px solid rgba(200,255,30,.4)}
+.foot h4{color:var(--lime)}
+.foot ul a{display:inline-block;transition:transform .25s var(--ease-strong),color .2s ease-out}
+@media(hover:hover){.foot ul a:hover{transform:translateX(4px)}}
+
+@media(max-width:640px){
+  section.blk{padding:52px 0 44px}
+  .sec-head h2{font-size:32px}
+  #board td{padding:13px 4px}
+  #board .tbl-wrap tr{border-bottom:1px solid rgba(233,229,211,.12);padding:16px 2px}
+  .reading-plate{padding:16px}
+  .reading-row{gap:11px;padding:10px}
+  .reading-row em{display:none}
+  .step .step-art{height:150px}
+  .pass-cards{gap:12px}
+  .pass-card.sel{transform:translateY(-4px)}
+  .feed{padding-left:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .step,.pass-card,.reading-row,.method-rail i{transition:none}
+}
+.card{border-radius:4px;border-left:3px solid rgba(200,255,30,.55)}
+.card .pill{border-radius:3px;transform:rotate(-2deg)}
+.stage{margin-top:18px}
