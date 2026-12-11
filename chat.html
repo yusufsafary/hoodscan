@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://hoodscan.world/img/og.png?v=2">
 <meta property="og:title" content="Chat · HOODSCAN Conversation Between Holders, over XMTP">
 <meta property="og:description" content="Encrypted wallet-to-wallet conversation with NFT holders on Robinhood Chain, carried by XMTP V3.">
-<link rel="stylesheet" href="css/style.css?v=25">
+<link rel="stylesheet" href="css/style.css?v=26">
 </head>
 <body>
 <header class="nav">
@@ -66,9 +66,18 @@
   </section>
 
   <section class="blk rv" data-idx="ROOMS">
-    <div class="sec-head"><h2>Collection rooms</h2><span class="tag">ONE ROOM PER COLLECTION · OPENS WITH PASS</span></div>
-    <p class="sec-sub">Each tracked collection holds one room, constituted automatically, without administration. A room opens to a wallet holding a token of a corresponding collection together with a HOODSCAN Pass, up to class width: SIGNAL one collection, ECHO three, PHANTOM ten, ZERO every tracked collection. Rooms open as Pass launches; DM above remains open to any wallet today.</p>
+    <div class="sec-head"><h2>Collection rooms</h2><span class="tag">ONE ROOM PER COLLECTION · HOLDINGS READ LIVE</span></div>
+    <p class="sec-sub">Each tracked collection holds one room, constituted automatically, without administration. A room opens to a wallet holding a token of a corresponding collection together with a HOODSCAN Pass, up to class width: SIGNAL one collection, ECHO three, PHANTOM ten, ZERO every tracked collection. Connect a wallet above and each room reads a live balance; Pass width runs as a labelled simulation until a Pass contract deploys. DM above remains open to any wallet today.</p>
+    <div class="sim-row" role="group" aria-label="Simulated Pass class">
+      <span class="sim-label">SIMULATED PASS CLASS</span>
+      <button type="button" class="sim-chip" data-cls="SIGNAL">SIGNAL · 1</button>
+      <button type="button" class="sim-chip" data-cls="ECHO">ECHO · 3</button>
+      <button type="button" class="sim-chip" data-cls="PHANTOM">PHANTOM · 10</button>
+      <button type="button" class="sim-chip" data-cls="ZERO">ZERO · ALL</button>
+    </div>
+    <p class="board-note" id="room-note"></p>
     <div class="room-grid" id="room-grid"></div>
+    <div class="panel room-panel" id="room-panel" hidden></div>
   </section>
 
   <section class="blk rv" data-idx="RULES">
@@ -124,20 +133,9 @@
   </div>
 </footer>
 <script src="js/collections.js?v=5"></script>
-<script src="js/chat.js?v=1"></script>
+<script src="js/scanner.js?v=3"></script>
+<script src="js/snapshot.js?v=1"></script>
+<script src="js/chat.js?v=2"></script>
 <script src="js/site.js?v=2"></script>
-<script>
-(function () {
-  var grid = document.getElementById("room-grid");
-  if (!grid) return;
-  (window.HOOD_REGISTRY || []).slice().sort(function (a, b) { return a.rank - b.rank; }).forEach(function (c) {
-    var d = document.createElement("div");
-    d.className = "room";
-    d.innerHTML = '<span class="rname"></span><span class="pill soon">OPENS WITH PASS</span>';
-    d.querySelector(".rname").textContent = "#" + c.rank + " " + c.name;
-    grid.appendChild(d);
-  });
-})();
-</script>
 </body>
 </html>
