@@ -858,3 +858,21 @@ button.room.open{border-color:rgba(200,255,30,.55)}
 .chat-grid .panel,.room-panel{position:relative;top:auto;left:auto;right:auto;width:auto;transform:none}
 .newchat input,.sendrow input{flex:1 1 auto;min-width:0}
 .newchat .btn,.sendrow .btn{flex:0 0 auto}
+
+/* app store badges under logo panel: coming soon, non-link */
+.eco-app{border-top:1px solid rgba(233,229,211,.12)}
+.eco-app .eco-label{margin-bottom:8px;color:var(--lime)}
+.eco-app-note{text-align:center;color:var(--mut);font-size:13.5px;line-height:1.55;margin:0 auto 16px;max-width:520px}
+.store-badges{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.store-badge{position:relative;display:flex;align-items:center;gap:11px;min-width:196px;padding:10px 16px 10px 14px;background:#000;border:1px solid rgba(233,229,211,.35);border-radius:9px;color:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 10px 24px rgba(0,0,0,.35)}
+.store-badge svg{flex:none}
+.sb-text{display:flex;flex-direction:column;line-height:1.12;text-align:left}
+.sb-small{font-size:10px;letter-spacing:.04em;color:rgba(255,255,255,.82)}
+.sb-big{font-size:19px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.sb-soon{position:absolute;top:-9px;right:10px;font-family:'Space Mono',monospace;font-size:8.5px;font-weight:700;letter-spacing:.14em;color:#0a1408;background:var(--lime);border-radius:3px;padding:3px 7px;transform:rotate(-2deg)}
+@media(max-width:640px){
+  .store-badges{gap:12px}
+  .store-badge{flex:1 1 0;min-width:0;justify-content:center;padding:10px 10px}
+  .sb-big{font-size:16.5px}
+  .sb-soon{right:6px}
+}
