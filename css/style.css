@@ -479,3 +479,22 @@ td.rank{font-weight:700;color:var(--lime)}
   .eco-row{grid-template-columns:repeat(2,1fr);gap:14px 10px}
   .eco-item{font-size:13.5px}
 }
+
+/* eco strip super neat: equal cells, dividers, centered */
+.eco-strip{padding:0;overflow:hidden}
+.eco-group{padding:16px 18px 18px}
+.eco-backers{border-top:1px solid rgba(233,229,211,.12);background:rgba(233,229,211,.03)}
+.eco-label{text-align:center;margin-bottom:16px}
+.eco-row{gap:0}
+.eco-item{justify-content:center;padding:6px 8px;border-left:1px solid rgba(233,229,211,.1)}
+.eco-item:first-child{border-left:none}
+.eco-item b{font-weight:700}
+.eco-item.investor b span{color:var(--mut);font-weight:500}
+.eco-row-2{grid-template-columns:repeat(2,1fr);max-width:520px;margin:0 auto}
+@media(max-width:640px){
+  .eco-row{grid-template-columns:repeat(2,1fr)}
+  .eco-item{padding:12px 6px;border-left:none}
+  .eco-item:nth-child(even){border-left:1px solid rgba(233,229,211,.1)}
+  .eco-item:nth-child(n+3){border-top:1px solid rgba(233,229,211,.1)}
+  .eco-row-2 .eco-item:nth-child(n+3){border-top:none}
+}
