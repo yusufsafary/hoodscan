@@ -455,3 +455,63 @@
   });
   if(cards.length) pick(cards[3]);
 })();
+
+/* living specimens: wrap Pass artwork, class overlays, tilt, viewport pause */
+(function(){
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var wave='<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 H34 q8-16 16 0 q8 16 16 0 q8-22 16 0 q8 18 16 0 q8-14 16 0 H200"/></svg>';
+  function build(img,cls){
+    var stage=document.createElement('span');
+    stage.className='spec-stage'; stage.dataset.cls=cls;
+    img.parentNode.insertBefore(stage,img); stage.appendChild(img);
+    function add(c){var s=document.createElement('span');s.className='sp '+c;s.setAttribute('aria-hidden','true');stage.appendChild(s);return s;}
+    if(cls==='ZERO') add('sp-aura');
+    if(cls==='PHANTOM'){var g=document.createElement('img');g.className='sp sp-ghost';g.src=img.getAttribute('src');g.alt='';g.setAttribute('aria-hidden','true');stage.appendChild(g);}
+    add('sp-floor');
+    var v=add('sp-visor'); if(cls==='ECHO') v.innerHTML=wave;
+    if(cls==='PHANTOM') add('sp-dots'); else add('sp-emblem');
+    if(cls==='ECHO') add('sp-emblem2');
+    add('sp-scan');
+    if(!reduced){
+      stage.addEventListener('pointermove',function(e){
+        var r=stage.getBoundingClientRect();
+        var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+        stage.style.setProperty('--ry',(x*9).toFixed(2)+'deg');
+        stage.style.setProperty('--rx',(-y*8).toFixed(2)+'deg');
+      },{passive:true});
+      stage.addEventListener('pointerleave',function(){
+        stage.style.setProperty('--rx','0deg');stage.style.setProperty('--ry','0deg');
+      },{passive:true});
+      stage.addEventListener('pointerdown',function(){
+        stage.classList.add('wake');
+        setTimeout(function(){stage.classList.remove('wake')},950);
+      },{passive:true});
+    }
+    return stage;
+  }
+  var groups=[];
+  var plate=document.querySelector('.specimen-plate');
+  if(plate){
+    var names=['SIGNAL','ECHO','PHANTOM','ZERO'];
+    [].slice.call(plate.querySelectorAll('.plate-cell img')).forEach(function(img,i){build(img,names[i]||'SIGNAL')});
+    groups.push(plate);
+  }
+  var cardsBox=document.querySelector('.pass-cards');
+  if(cardsBox){
+    [].slice.call(cardsBox.querySelectorAll('.pass-card')).forEach(function(card){
+      var img=card.querySelector('img'); if(img) build(img,card.dataset.class||'SIGNAL');
+    });
+    groups.push(cardsBox);
+  }
+  if('IntersectionObserver' in window && !reduced){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){e.target.classList.toggle('spec-live',e.isIntersecting&&!document.hidden)});
+    },{threshold:.12});
+    groups.forEach(function(g){io.observe(g)});
+    document.addEventListener('visibilitychange',function(){
+      if(document.hidden) groups.forEach(function(g){g.classList.remove('spec-live')});
+    });
+  }else{
+    groups.forEach(function(g){g.classList.add('spec-live')});
+  }
+})();
