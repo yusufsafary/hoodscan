@@ -1,5 +1,5 @@
 /* HOODSCAN home: registry board, live readings, holder census queue,
-   Mutant Lab activity feed. Every figure on this page comes from a
+   StonkBrokers activity feed. Every figure on this page comes from a
    live RPC answer in a visitor browser. Nothing cached, nothing
    invented: a cell shows dots while a reading runs and a plain retry
    note if RPC refuses. */
@@ -138,7 +138,7 @@
   actStep();
 
   /* holder counts: full Transfer scans, one collection at a time.
-     Mutant Lab first as a live directory anchor, rank order after. */
+     StonkBrokers first as a live directory anchor, rank order after. */
   var order = reg.slice().sort(function (a, b) {
     if (a.status === "live") return -1;
     if (b.status === "live") return 1;
@@ -226,7 +226,7 @@
     });
   });
 
-  /* activity feed: Mutant Lab as a worked proof of a scan engine */
+  /* activity feed: StonkBrokers as a worked proof of a scan engine */
   var live = reg.filter(function (c) { return c.status === "live"; })[0];
   if (live && feedEl) {
     HoodScan.latestActivity(live.contract, 12).then(function (rowsIn) {
