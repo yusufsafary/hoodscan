@@ -2,7 +2,7 @@
   var form = document.getElementById("wl-form");
   if (!form) return;
   var status = document.getElementById("wl-status");
-  var ENDPOINT = "https://formsubmit.co/ajax/appurbanova@gmail.com";
+  var ENDPOINT = "https://hoodscan-wl.houseartbase.workers.dev/entry";
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var x = form.x_username.value.trim();
