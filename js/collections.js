@@ -38,8 +38,8 @@ window.HOOD_REGISTRY = [
 /* HOODSCAN Pass classes. Edition locked at 1,111. Chat width counts
    held collections in a registry for which a Pass opens room chat. */
 window.HOOD_PASS = [
-  { cls: "SIGNAL", supply: 611, width: 1, img: "img/pass-signal.webp", note: "Room conversation in one held collection." },
-  { cls: "ECHO", supply: 333, width: 3, img: "img/pass-echo.webp", note: "Room conversation in three held collections." },
-  { cls: "PHANTOM", supply: 123, width: 10, img: "img/pass-phantom.webp", note: "Room conversation in ten held collections." },
-  { cls: "ZERO", supply: 44, width: 30, img: "img/pass-zero.webp", note: "Room conversation across every tracked collection, with a founding member badge." }
+  { cls: "SIGNAL", supply: 1222, width: 1, img: "img/pass-signal.webp", note: "Room conversation in one held collection." },
+  { cls: "ECHO", supply: 666, width: 3, img: "img/pass-echo.webp", note: "Room conversation in three held collections." },
+  { cls: "PHANTOM", supply: 246, width: 10, img: "img/pass-phantom.webp", note: "Room conversation in ten held collections." },
+  { cls: "ZERO", supply: 88, width: 30, img: "img/pass-zero.webp", note: "Room conversation across every tracked collection, with a founding member badge." }
 ];
