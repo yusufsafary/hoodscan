@@ -535,3 +535,19 @@ td.rank{font-weight:700;color:var(--lime)}
   .mmenu a:last-child{border-bottom:none}
   .mmenu a:after{content:"→";color:var(--lime);font-family:'Space Mono',monospace}
 }
+
+/* homepage polish v21: Emil rules, transform/opacity only */
+:root{--ease-strong:cubic-bezier(.22,1,.36,1)}
+.hero .lede,.hero h1{animation:heroIn .55s var(--ease-strong) both}
+.hero h1{animation-delay:.04s}.hero .lede{animation-delay:.11s}
+@keyframes heroIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.board .cell b{font-variant-numeric:tabular-nums}
+#board-body tr{transition:transform .28s var(--ease-strong),opacity .22s ease-out,border-color .18s ease-out,background .18s ease-out;will-change:transform}
+#board-body tr.flip{transition:none}
+@media(hover:hover){#board-body tr:hover{transform:translateX(4px);border-color:rgba(200,255,30,.4)}.ticker:hover .ticker-track{animation-play-state:paused}}
+.chip:active,.room-tab:active,.btn:active{transform:scale(.97)}
+.chip.on{background:rgba(200,255,30,.14);border-color:rgba(200,255,30,.7);color:var(--lime)}
+.frow{animation:dmsgIn .4s var(--ease-strong) both}
+.card.lit{border-color:rgba(200,255,30,.65);transform:translateY(-3px)}
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.hero .lede,.hero h1,.frow{animation:none}#board-body tr{transition:none}}
