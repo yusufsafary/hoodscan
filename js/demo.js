@@ -26,7 +26,7 @@
         { kind: "event", text: "MINT · Token #2,940 entered a registry · blk 134,513,221" },
         { who: "0x91be…02f7", cls: "PHANTOM", text: "Ten rooms open under PHANTOM. I read across collections before I write anywhere." },
         { who: "0x3d8a…c6b1", cls: "ECHO", text: "Holder directory found a counterparty for my trade in minutes. DM over XMTP, no server between." },
-        { who: "0xf002…8e19", cls: "SIGNAL", text: "Pass mint upcoming on OpenSea. Edition locked at 1,111, classes by hood and visor." },
+        { who: "0xf002…8e19", cls: "SIGNAL", text: "Pass mint upcoming on OpenSea. Edition locked at 2,222, classes by hood and visor." },
         { kind: "event", text: "MOVE · Token #1,207 changed hands · census updated" }
       ]
     },
@@ -153,7 +153,7 @@
 
   var ANSWERS = [
     { keys: ["pass", "class", "signal", "echo", "phantom", "zero", "edition"],
-      text: "Pass is a membership card in an edition of 1,111: SIGNAL 611 opens one held collection room, ECHO 333 opens three, PHANTOM 123 opens ten, ZERO 44 opens every tracked room plus a founding badge." },
+      text: "Pass is a membership card in an edition of 2,222: SIGNAL 1,222 opens one held collection room, ECHO 666 opens three, PHANTOM 246 opens ten, ZERO 88 opens every tracked room plus a founding badge." },
     { keys: ["mint", "price", "cost", "buy", "opensea", "gtd", "free"],
       text: "Mint opens on OpenSea through SeaDrop, status Upcoming. A free GTD stage runs first; a paid public stage follows. Reading a registry stays free for everyone, Pass or none." },
     { keys: ["discover", "wallet", "connect", "holdings", "balance"],
