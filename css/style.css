@@ -876,3 +876,112 @@ button.room.open{border-color:rgba(200,255,30,.55)}
   .sb-big{font-size:16.5px}
   .sb-soon{right:6px}
 }
+
+/* v28 calm pass: less noise, maison quiet. One lime accent, spent sparingly.
+   Grain, double frames, rotated stamps, glows, and stacked mono labels
+   retired across homepage sections. Product interactivity stays. */
+body{background:var(--ink)}
+section.blk{padding:76px 0 64px}
+section.blk::before{color:var(--faint);font-weight:400}
+section.blk::after{background:var(--line)}
+.sec-head .tag{border:none;padding:0;transform:none;color:var(--faint)}
+.sec-head h2{font-size:clamp(28px,4.6vw,40px)}
+.sec-sub{color:var(--mut)}
+
+/* hero: desk recedes, text owns foreground */
+.hero-grain{display:none}
+.plate-frame{border-color:rgba(233,229,211,.08)}
+.plate-frame:before{display:none}
+.reg{display:none}
+.plate-strip{color:rgba(233,229,211,.34)}
+.plate-strip span:first-child{color:rgba(233,229,211,.34)}
+.desk{opacity:.62}
+.panel{border-color:rgba(233,229,211,.13);box-shadow:0 24px 48px -32px rgba(0,0,0,.8)}
+.p-tag{color:rgba(233,229,211,.62)}
+.scan-beamline{opacity:.4}
+.plate-stamp{transform:none;border-color:rgba(200,255,30,.45);color:rgba(200,255,30,.85);background:rgba(7,18,12,.55)}
+.hero-specimen img{outline:none;box-shadow:0 28px 56px -32px rgba(0,0,0,.85)}
+.hero-specimen figcaption{color:rgba(233,229,211,.55)}
+.hero-veil{background:linear-gradient(90deg,rgba(7,18,12,.94) 24%,rgba(7,18,12,.62) 48%,rgba(7,18,12,.14) 72%),linear-gradient(180deg,rgba(7,18,12,.42),transparent 30%,rgba(7,18,12,.8) 96%)}
+.eyebrow{color:var(--mut)}
+.eyebrow::before{background:rgba(233,229,211,.4)}
+.ruler{display:none}
+@media(max-width:760px){
+  .desk{opacity:.34}
+  .hero-veil{background:linear-gradient(180deg,rgba(7,18,12,.62),rgba(7,18,12,.86) 52%,rgba(7,18,12,.98)),linear-gradient(90deg,rgba(7,18,12,.9),rgba(7,18,12,.4) 90%)}
+}
+
+/* logo / backer / app panel: flat, no dividers */
+.eco-strip{border-color:rgba(233,229,211,.1);background:transparent}
+.eco-backers,.eco-app{border-top-color:rgba(233,229,211,.08);background:transparent}
+.eco-item{border-left:none!important;border-top:none!important}
+.eco-app .eco-label{color:var(--faint)}
+.sb-soon{transform:none}
+.store-badge{box-shadow:none;border-color:rgba(233,229,211,.22)}
+
+/* specimen plate + cards: neutral frames, no sweep, no glow */
+.specimen-plate{border-color:rgba(233,229,211,.14);background:var(--ink2)}
+.specimen-plate:after{display:none}
+.plate-head{color:var(--faint)}
+.card{border-left:1px solid var(--line);box-shadow:none}
+.card .pill{transform:none}
+.card.lit{border-color:rgba(200,255,30,.5);box-shadow:none;transform:none}
+.pill.live{background:transparent;color:var(--lime);border-color:rgba(200,255,30,.5)}
+@media(hover:hover){.plate-cell:hover .spec-stage,.pass-card:hover .spec-stage{box-shadow:none}}
+
+/* census strip + ticker: quiet ledger */
+.board{border-color:rgba(233,229,211,.16);box-shadow:none}
+.board .cell{background:var(--ink2)}
+.board .cell::before{display:none}
+.ticker{border-block:1px solid rgba(233,229,211,.1)}
+.ticker-track{color:rgba(233,229,211,.4);animation-duration:78s}
+
+/* registry ledger */
+#board th{border-bottom:1px solid rgba(233,229,211,.28)}
+#board td.rank{color:var(--paper)}
+.chip.on{background:var(--paper);border-color:var(--paper);color:#0b1507}
+.board-note{border-left-color:rgba(233,229,211,.3)}
+
+/* discover reading desk */
+.reading-plate{border-color:rgba(233,229,211,.16);background:var(--ink2)}
+.reading-plate:before{display:none}
+.reading-row{border-left:1px solid rgba(233,229,211,.14)!important;background:transparent}
+.reading-row em{transform:none;color:var(--mut);border-color:rgba(233,229,211,.25)}
+.live-dot{color:var(--mut)}
+.live-dot:before{box-shadow:none;animation-duration:3.2s}
+@media(hover:hover){.reading-row:hover{transform:translateX(3px);background:rgba(233,229,211,.03)}}
+
+/* activity log */
+.feed{border-left-color:rgba(233,229,211,.14)}
+.frow .kind{transform:none}
+.frow .kind.mint{background:transparent;color:var(--lime);border-color:rgba(200,255,30,.45)}
+
+/* method stations */
+.step{opacity:.88;background:var(--ink2)}
+.step .step-art{filter:saturate(.68)}
+.step.on{border-color:rgba(233,229,211,.42);transform:translateY(-3px)}
+.method-rail i{background:rgba(233,229,211,.55)}
+
+/* pass cabinet */
+.pass-card.sel{border-color:rgba(200,255,30,.65);transform:translateY(-4px);box-shadow:none}
+.pass-card[data-class="ZERO"].sel{border-color:rgba(232,193,90,.7);box-shadow:none}
+.pass-reading{color:var(--mut);border:1px solid rgba(233,229,211,.16)}
+@keyframes spBreathe{from{transform:scale(1.008) translateY(.25%)}to{transform:scale(1.03) translateY(-.45%)}}
+.sp-scan{background:linear-gradient(100deg,transparent,rgba(200,255,30,.06) 42%,rgba(240,255,205,.13) 50%,rgba(200,255,30,.06) 58%,transparent)}
+[data-cls="ZERO"] .sp-aura{background:radial-gradient(ellipse 72% 52% at 50% 42%,rgba(232,193,90,.16),transparent 68%)}
+
+/* demo room */
+.demo-stage{border-color:rgba(233,229,211,.16);background:var(--ink2)}
+.demo-bar{background:transparent}
+.demo-dot{box-shadow:none}
+.demo-badge{transform:none;background:transparent;color:var(--mut);border:1px solid rgba(233,229,211,.3)}
+.dmsg.event{border-color:rgba(233,229,211,.25);color:var(--mut)}
+.tour-steps span.on{background:var(--paper);border-color:var(--paper)}
+.tour-steps span.done{border-color:rgba(233,229,211,.4);color:var(--paper)}
+
+/* footer colophon */
+footer{border-top:1px solid var(--line)}
+.foot h4{color:var(--faint)}
+@media(hover:hover){.foot ul a:hover{transform:none;color:var(--paper)}}
+#radar{display:none}
+@media(min-width:761px){.desk{opacity:.46}}
