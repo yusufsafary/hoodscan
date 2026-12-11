@@ -7,7 +7,7 @@
 <meta name="description" content="HOODSCAN keeps a registry of leading NFT collections on Robinhood Chain, compiles directories of holders from chain records, and opens conversation between holders over XMTP. A Pass, a membership NFT in four classes, governs room access.">
 <meta name="theme-color" content="#060f0a">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
 <header class="nav">
@@ -70,6 +70,7 @@
     <div class="cell"><b>1,111</b><span>Pass edition, locked</span></div>
   </div>
 
+  <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>STONKBROKERS · CHAIN MANCERS · YIELD FIELD DEEDS · CASH CATS · REKT TRADOOR · GOAT STREET · CLAY STONKZ · MUSEGOD MUSES · MINDS DOT GAMES · HOOJA · SYNDICATE · DIGITAL HUMANS · SLIPPY CLUB · SPACERZ · VAULTLINGS · MUTANT BROKER APES · CASH GRAB · APE HOOD · VAMPS · CHAIN SOCIETY · </span><span>STONKBROKERS · CHAIN MANCERS · YIELD FIELD DEEDS · CASH CATS · REKT TRADOOR · GOAT STREET · CLAY STONKZ · MUSEGOD MUSES · MINDS DOT GAMES · HOOJA · SYNDICATE · DIGITAL HUMANS · SLIPPY CLUB · SPACERZ · VAULTLINGS · MUTANT BROKER APES · CASH GRAB · APE HOOD · VAMPS · CHAIN SOCIETY · </span></div></div>
   <section class="blk rv" data-idx="01 / REGISTRY" id="board">
     <div class="sec-head"><h2>Registry board</h2><span class="tag">ROBINHOOD CHAIN · LIVE READINGS</span></div>
     <p class="sec-sub">Order follows research into trading and transfer activity across Robinhood Chain, snapshot December 2026. Supply and recent activity are read live in a visitor browser. Holder counts arrive as full Transfer censuses complete, one collection at a time. Admission to a registry follows verification on chain: name, ERC-721 interface, and a live supply reading. No specimen enters on reputation alone.</p>
@@ -94,6 +95,17 @@
   <section class="blk rv" data-idx="02 / DISCOVER" id="discover">
     <div class="sec-head"><h2>Discover</h2><span class="tag">CONNECT · READ · MATCH</span></div>
     <p class="sec-sub">Connect a wallet and HOODSCAN reads balances across every contract in a registry. A panel answers within seconds: holdings found across tracked collections, set out one by one, with rooms corresponding to each holding. Reading a board asks for no wallet and no Pass.</p>
+    <figure class="reading-plate" aria-label="Sample Discover reading">
+      <div class="plate-head"><span>DISCOVER READING · SAMPLE WALLET</span><span class="live-dot">LIVE FORM</span></div>
+      <div class="reading-rows">
+        <div class="reading-row"><img src="img/pass-echo.webp" alt="" width="512" height="640"><div><b>StonkBrokers</b><span>3 tokens held · room open</span></div><em>ECHO</em></div>
+        <div class="reading-row"><img src="img/pass-signal.webp" alt="" width="512" height="640"><div><b>Cash Cats</b><span>1 token held · room open</span></div><em>SIGNAL</em></div>
+        <div class="reading-row"><img src="img/pass-phantom.webp" alt="" width="512" height="640"><div><b>Hooja</b><span>2 tokens held · room open</span></div><em>PHANTOM</em></div>
+        <div class="reading-row dim"><img src="img/pass-zero.webp" alt="" width="512" height="640"><div><b>27 further collections</b><span>no holdings found · reading continues</span></div><em>SCAN</em></div>
+      </div>
+      <figcaption>One balance reading across every registry contract, holdings set out one by one.</figcaption>
+    </figure>
+
     <div class="status"><span class="dot" id="disc-dot"></span><span id="disc-status">No wallet connected yet. A reading touches balances only; nothing moves, nothing signs.</span></div>
     <button class="btn btn-lime" id="disc-btn">Connect wallet and run Discover</button>
     <div class="disc-panel" id="disc-panel" hidden>
