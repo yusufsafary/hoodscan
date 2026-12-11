@@ -11,7 +11,7 @@ Staging mirror: https://yusufsafary.github.io/hoodscan/
 - HOODSCAN Pass is a membership NFT in an edition of 1,111: SIGNAL 611, ECHO 333, PHANTOM 123, ZERO 44.
 - A Pass binds holdings across tracked collections into one membership and opens room conversation by class width: SIGNAL one held collection, ECHO three, PHANTOM ten, ZERO every tracked collection, with a founding member badge.
 - Each tracked collection holds one room for conversation, constituted automatically. A room asks for a Pass together with a corresponding collection holding. Holdings are read again at every visit; sell a token or a Pass and corresponding access closes at once.
-- Pass mint status: Upcoming on OpenSea (SeaDrop). GTD is free for Mutant Lab holders. No Pass contract address exists yet.
+- Pass mint status: Upcoming on OpenSea (SeaDrop). A GTD stage is free. No Pass contract address exists yet.
 - No HOODSCAN token exists, and none is planned. Pass stands as a sole HOODSCAN asset.
 
 ## Tracked collections (registry; every contract verified on chain)
@@ -41,18 +41,17 @@ Staging mirror: https://yusufsafary.github.io/hoodscan/
 23. TMO. Initiates, 0x0d58589536f442da1c192c89232448c23d8b41bb, https://opensea.io/collection/tmo-initiates
 24. CCFF00, 0x505a22ffed8d37ebe580ffd98d2cdb0021189146, https://opensea.io/collection/ccff00-161927574
 25. Companions by WFit, 0x9224ab1dac093a8062119457c94a6c439e595a4c, https://opensea.io/collection/companions-by-wfit
-26. Mutant Lab, 0xAd43eE2DEc73B1692370C4c2EB1F5D4f8e91e4fe, https://opensea.io/collection/mutant-lab-326912939 (full live directory on HOODSCAN)
-27. Owltopia, 0x367649058d021f172844a146ff43d291c6a3ed37, https://opensea.io/collection/owltopia-rh
-28. Unicorn Grand Prix, 0x61ca7053894017042f3b3c6cec365db58023e738, https://opensea.io/collection/unicorn-grand-prix
-29. RH Machines, 0x8c71d170fbd94bcba93bb08fc2cfd0e8620cd9ce, https://opensea.io/collection/rhmachines
-30. Ascendants, 0x0802689abb6762e146a979556794cb9e1b9afc45, https://opensea.io/collection/ascendants-92440533
+26. Owltopia, 0x367649058d021f172844a146ff43d291c6a3ed37, https://opensea.io/collection/owltopia-rh
+27. Unicorn Grand Prix, 0x61ca7053894017042f3b3c6cec365db58023e738, https://opensea.io/collection/unicorn-grand-prix
+28. RH Machines, 0x8c71d170fbd94bcba93bb08fc2cfd0e8620cd9ce, https://opensea.io/collection/rhmachines
+29. Ascendants, 0x0802689abb6762e146a979556794cb9e1b9afc45, https://opensea.io/collection/ascendants-92440533
 
 ## Pages
 
-- Home: registry board with live supply, streaming holder counts, activity for a recent window; Discover wallet reading; Mutant Lab activity feed; Pass summary.
-- Collection: a full directory of Mutant Lab holders with per-wallet token counts and IDs, compiled from a complete Transfer log pass; registry cards for remaining tracked collections.
+- Home: registry board with live supply, streaming holder counts, activity for a recent window; Discover wallet reading; StonkBrokers activity feed; Pass summary.
+- Collection: a full directory of StonkBrokers holders with per-wallet token counts and IDs, compiled from a complete Transfer log pass; registry cards for remaining tracked collections.
 - Chat: XMTP V3 DMs between wallet addresses; collection room model, Pass gating articles, a sell-and-close rule, live activity feeds in rooms.
-- Pass: HOODSCAN Pass classes, edition, chat widths, membership articles, mint status (Upcoming on OpenSea, GTD for Mutant Lab holders).
+- Pass: HOODSCAN Pass classes, edition, chat widths, membership articles, mint status (Upcoming on OpenSea, free GTD stage).
 - Tokenomics: Pass structure and a plain statement: no HOODSCAN token exists or is planned.
 - Whitepaper: scan engine, register of holders, registry of collections, Discover, messaging layer, Pass membership, risks.
 - Docs: how a board, Discover, directory censuses, consent, rooms, and admission to a registry proceed.
