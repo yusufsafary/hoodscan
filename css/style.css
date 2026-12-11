@@ -834,3 +834,27 @@ footer{margin-top:40px;border-top:2px solid rgba(200,255,30,.4)}
   .spec-stage{transition:none}
   .spec-stage>img,.spec-stage .sp{animation:none!important}
 }
+
+/* ---------- rooms bound to holdings + simulated Pass width ---------- */
+.sim-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 6px}
+.sim-label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--faint);margin-right:4px}
+.sim-chip{min-height:40px;padding:9px 14px;border-radius:4px;border:1px solid rgba(233,229,211,.22);background:transparent;color:var(--paper);font-family:'Space Mono',monospace;font-size:12px;cursor:pointer;transition:transform var(--dur-press) var(--ease-out),border-color var(--dur-ui) var(--ease-hover),background var(--dur-ui) var(--ease-hover)}
+.sim-chip:active{transform:scale(.97)}
+.sim-chip.on{background:rgba(200,255,30,.16);border-color:rgba(200,255,30,.65);color:var(--lime);font-weight:700}
+button.room{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;transition:transform var(--dur-press) var(--ease-out),border-color var(--dur-ui) var(--ease-hover)}
+button.room:active{transform:scale(.985)}
+button.room.open{border-color:rgba(200,255,30,.55)}
+.room .rmeta{font-family:'Space Mono',monospace;font-size:11.5px;color:var(--mut);width:100%;font-variant-numeric:tabular-nums}
+.pill.live{color:#0a1408;background:var(--lime);border-color:var(--lime);font-weight:700}
+.room-panel{margin-top:16px}
+.room-panel h3{font-size:22px;margin:6px 0 8px}
+.room-facts{font-size:12px;color:var(--lime);line-height:1.7;margin:12px 0;font-variant-numeric:tabular-nums}
+.room-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.room-honest{margin-top:10px;line-height:1.6}
+.disc-addr-row{margin-top:12px}
+.pill.room-open{color:#0a1408;background:var(--lime);border-color:var(--lime);font-weight:700}
+@media(hover:hover){button.room:hover{border-color:rgba(200,255,30,.7)} .sim-chip:hover{border-color:rgba(200,255,30,.6)}}
+@media(max-width:640px){.room-actions .btn{width:100%} .sim-chip{flex:1 1 40%}}
+.chat-grid .panel,.room-panel{position:relative;top:auto;left:auto;right:auto;width:auto;transform:none}
+.newchat input,.sendrow input{flex:1 1 auto;min-width:0}
+.newchat .btn,.sendrow .btn{flex:0 0 auto}
