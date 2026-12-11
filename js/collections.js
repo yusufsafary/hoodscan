@@ -4,7 +4,7 @@
    cross-checked against a public collection page. Board, Discover,
    directory, and rooms all read from here. */
 window.HOOD_REGISTRY = [
-  { rank: 1, id: "stonkbrokers", name: "StonkBrokers", contract: "0x539cdd042c2f3d93ebc5be7dfff0c79f3b4fabf0", status: "tracked", osUrl: "https://opensea.io/collection/stonkbrokers-434284142", blurb: "Pixel brokers from Clutch Labs. Each token carries its own token-bound wallet." },
+  { rank: 1, id: "stonkbrokers", name: "StonkBrokers", contract: "0x539cdd042c2f3d93ebc5be7dfff0c79f3b4fabf0", status: "live", osUrl: "https://opensea.io/collection/stonkbrokers-434284142", blurb: "Pixel brokers from Clutch Labs. Each token carries its own token-bound wallet." },
   { rank: 2, id: "chain-mancers", name: "Chain Mancers", contract: "0x797a2e030b7e49107c8f07bf0300ea9cae88ca57", status: "tracked", osUrl: "https://opensea.io/collection/chain-mancers", blurb: "Wizard collection from a team behind Mancer trading app." },
   { rank: 3, id: "yield-field-deeds", name: "Yield Field Deeds", contract: "0x231142e88f523b0a4f46d2d79faab2ce1828e43a", status: "tracked", osUrl: "https://opensea.io/collection/yield-field-deeds", blurb: "Land deeds for a Yield Fields farming game on Robinhood Chain." },
   { rank: 4, id: "cash-cats", name: "Cash Cats", contract: "0xe3b34c4bb0f12c82143745eee6a6cf4e3154b1fa", status: "tracked", osUrl: "https://opensea.io/collection/cashcatss", blurb: "Pixel cats, minted as CASHCAT on chain. A 10,000 piece run." },
@@ -29,11 +29,10 @@ window.HOOD_REGISTRY = [
   { rank: 23, id: "tmo-initiates", name: "TMO. Initiates", contract: "0x0d58589536f442da1c192c89232448c23d8b41bb", status: "tracked", osUrl: "https://opensea.io/collection/tmo-initiates", blurb: "Initiates of a Mallard Order, with a ceremonies reward system." },
   { rank: 24, id: "ccff00", name: "CCFF00", contract: "0x505a22ffed8d37ebe580ffd98d2cdb0021189146", status: "tracked", osUrl: "https://opensea.io/collection/ccff00-161927574", blurb: "Founding membership for HoodStreet. Each token carries a token-bound wallet." },
   { rank: 25, id: "companions-by-wfit", name: "Companions by WFit", contract: "0x9224ab1dac093a8062119457c94a6c439e595a4c", status: "tracked", osUrl: "https://opensea.io/collection/companions-by-wfit", blurb: "Companions in four types, 5,555 pieces." },
-  { rank: 26, id: "mutant-lab", name: "Mutant Lab", contract: "0xAd43eE2DEc73B1692370C4c2EB1F5D4f8e91e4fe", status: "live", osUrl: "https://opensea.io/collection/mutant-lab-326912939", blurb: "3,333 mutants on Robinhood Chain. Caged, Fractured, Breached, At Large. Full owner directory runs live on HOODSCAN." },
-  { rank: 27, id: "owltopia", name: "Owltopia", contract: "0x367649058d021f172844a146ff43d291c6a3ed37", status: "tracked", osUrl: "https://opensea.io/collection/owltopia-rh", blurb: "Owltopia, 4,444 owls, sold out within a day." },
-  { rank: 28, id: "unicorn-grand-prix", name: "Unicorn Grand Prix", contract: "0x61ca7053894017042f3b3c6cec365db58023e738", status: "tracked", osUrl: "https://opensea.io/collection/unicorn-grand-prix", blurb: "Racing unicorns with heavy daily trading volume." },
-  { rank: 29, id: "rh-machines", name: "RH Machines", contract: "0x8c71d170fbd94bcba93bb08fc2cfd0e8620cd9ce", status: "tracked", osUrl: "https://opensea.io/collection/rhmachines", blurb: "An art experiment by Papotoshi, artist behind BTC Machines." },
-  { rank: 30, id: "ascendants", name: "Ascendants", contract: "0x0802689abb6762e146a979556794cb9e1b9afc45", status: "tracked", osUrl: "https://opensea.io/collection/ascendants-92440533", blurb: "Ascendants, 5,000 pieces from Ascendants Games." }
+  { rank: 26, id: "owltopia", name: "Owltopia", contract: "0x367649058d021f172844a146ff43d291c6a3ed37", status: "tracked", osUrl: "https://opensea.io/collection/owltopia-rh", blurb: "Owltopia, 4,444 owls, sold out within a day." },
+  { rank: 27, id: "unicorn-grand-prix", name: "Unicorn Grand Prix", contract: "0x61ca7053894017042f3b3c6cec365db58023e738", status: "tracked", osUrl: "https://opensea.io/collection/unicorn-grand-prix", blurb: "Racing unicorns with heavy daily trading volume." },
+  { rank: 28, id: "rh-machines", name: "RH Machines", contract: "0x8c71d170fbd94bcba93bb08fc2cfd0e8620cd9ce", status: "tracked", osUrl: "https://opensea.io/collection/rhmachines", blurb: "An art experiment by Papotoshi, artist behind BTC Machines." },
+  { rank: 29, id: "ascendants", name: "Ascendants", contract: "0x0802689abb6762e146a979556794cb9e1b9afc45", status: "tracked", osUrl: "https://opensea.io/collection/ascendants-92440533", blurb: "Ascendants, 5,000 pieces from Ascendants Games." }
 ];
 
 /* HOODSCAN Pass classes. Edition locked at 1,111. Chat width counts
