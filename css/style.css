@@ -774,3 +774,63 @@ footer{margin-top:40px;border-top:2px solid rgba(200,255,30,.4)}
 .card{border-radius:4px;border-left:3px solid rgba(200,255,30,.55)}
 .card .pill{border-radius:3px;transform:rotate(-2deg)}
 .stage{margin-top:18px}
+
+/* living specimens: breathing Pass artwork, class rhythms */
+.spec-stage{position:relative;display:block;overflow:hidden;aspect-ratio:4/5;border-radius:2px;border:1px solid rgba(233,229,211,.16);background:#08170f;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .35s ease-out;will-change:transform}
+.pass-card .spec-stage{outline:1px solid rgba(233,229,211,.16);outline-offset:4px}
+.spec-stage>img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border:0;border-radius:0;outline:0;display:block;animation:spBreathe var(--bd,5.2s) ease-in-out infinite alternate;animation-play-state:paused}
+.spec-stage .sp{position:absolute;pointer-events:none;animation-play-state:paused}
+.spec-live .spec-stage>img,.spec-live .spec-stage .sp{animation-play-state:running}
+@keyframes spBreathe{from{transform:scale(1.015) translateY(.4%)}to{transform:scale(1.05) translateY(-.7%)}}
+.sp-floor{left:18%;right:18%;bottom:3.5%;height:7%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.62),transparent 68%);animation:spFloor var(--bd,5.2s) ease-in-out infinite alternate}
+@keyframes spFloor{from{transform:scaleX(.88);opacity:.55}to{transform:scaleX(1.06);opacity:.9}}
+.sp-scan{top:-12%;bottom:-12%;left:0;width:34%;background:linear-gradient(100deg,transparent,rgba(200,255,30,.14) 42%,rgba(240,255,205,.30) 50%,rgba(200,255,30,.14) 58%,transparent);mix-blend-mode:screen;transform:translateX(-170%) skewX(-12deg);animation:spScan 8.5s cubic-bezier(.4,0,.2,1) infinite;animation-delay:var(--sd,0s)}
+@keyframes spScan{0%,58%{transform:translateX(-170%) skewX(-12deg);opacity:0}64%{opacity:1}88%,100%{transform:translateX(330%) skewX(-12deg);opacity:0}}
+.sp-visor{mix-blend-mode:screen;transition:opacity .3s ease-out}
+/* SIGNAL: double-blink visor bar, rotating target emblem */
+[data-cls="SIGNAL"]{--bd:4.6s;--sd:.2s}
+[data-cls="SIGNAL"] .sp-visor{left:31%;top:31.4%;width:38%;height:4.6%;border-radius:999px;background:radial-gradient(ellipse at center,rgba(200,255,30,.95),rgba(200,255,30,.28) 55%,transparent 75%);filter:blur(2px);animation:spBlink 3.4s steps(1,end) infinite}
+@keyframes spBlink{0%,100%{opacity:.55}7%{opacity:1}12%{opacity:.12}17%{opacity:1}24%{opacity:.55}62%{opacity:.8}66%{opacity:.15}70%{opacity:.85}}
+[data-cls="SIGNAL"] .sp-emblem{left:50%;top:81.8%;width:15%;aspect-ratio:1;translate:-50% -50%;border:1.5px dashed rgba(200,255,30,.85);border-radius:50%;animation:spTarget 7s linear infinite}
+[data-cls="SIGNAL"] .sp-emblem:before,[data-cls="SIGNAL"] .sp-emblem:after{content:"";position:absolute;background:rgba(200,255,30,.8)}
+[data-cls="SIGNAL"] .sp-emblem:before{left:50%;top:-16%;width:1.5px;height:132%}
+[data-cls="SIGNAL"] .sp-emblem:after{top:50%;left:-16%;height:1.5px;width:132%}
+@keyframes spTarget{from{transform:rotate(0) scale(.94);opacity:.65}50%{opacity:1}to{transform:rotate(360deg) scale(.94);opacity:.65}}
+/* ECHO: travelling waveform, rings echoing outward */
+[data-cls="ECHO"]{--bd:5.8s;--sd:2.1s}
+[data-cls="ECHO"] .sp-visor{left:29%;top:28.6%;width:42%;height:8%}
+[data-cls="ECHO"] .sp-visor svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 5px rgba(200,255,30,.9))}
+[data-cls="ECHO"] .sp-visor path{fill:none;stroke:#d8ff6a;stroke-width:5;stroke-linecap:round;stroke-dasharray:26 14;animation:spWave 1.6s linear infinite}
+@keyframes spWave{to{stroke-dashoffset:-80}}
+[data-cls="ECHO"] .sp-emblem,[data-cls="ECHO"] .sp-emblem2{left:50%;top:82.4%;width:31%;aspect-ratio:1;translate:-50% -50%;border:2px solid rgba(200,255,30,.75);border-radius:50%;animation:spEcho 2.9s cubic-bezier(.22,1,.36,1) infinite}
+[data-cls="ECHO"] .sp-emblem2{animation-delay:1.45s}
+@keyframes spEcho{0%{transform:scale(.72);opacity:.95}70%{opacity:.28}100%{transform:scale(1.28);opacity:0}}
+/* PHANTOM: ghost layer drifting, dot-matrix twinkle, lone eye dot */
+[data-cls="PHANTOM"]{--bd:6.6s;--sd:4s}
+[data-cls="PHANTOM"]>img{animation:spBreathe 6.6s ease-in-out infinite alternate,spFlicker 9s steps(1,end) infinite}
+@keyframes spFlicker{0%,100%{opacity:1}41%{opacity:.86}42%{opacity:1}78%{opacity:.92}79%{opacity:1}}
+.spec-stage .sp-ghost{inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;opacity:.30;animation:spGhost 5.4s ease-in-out infinite alternate}
+@keyframes spGhost{from{transform:translate(-1.6%,.5%) scale(1.03);opacity:.16}to{transform:translate(2.2%,-.8%) scale(1.05);opacity:.38}}
+[data-cls="PHANTOM"] .sp-visor{left:59.5%;top:29.6%;width:6%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(220,255,140,1),rgba(200,255,30,.35) 55%,transparent 72%);animation:spEye 2.7s ease-in-out infinite}
+@keyframes spEye{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+[data-cls="PHANTOM"] .sp-dots{left:38%;top:74%;width:30%;height:19%;background-image:radial-gradient(rgba(214,255,235,.95) 1.1px,transparent 1.6px);background-size:7px 7px;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(100deg,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(100deg,transparent,#000 25%,#000 75%,transparent);animation:spDots 3.8s ease-in-out infinite alternate}
+@keyframes spDots{from{opacity:.12;transform:translateX(-3%)}to{opacity:.75;transform:translateX(3%)}}
+/* ZERO: circuit visor pulse, slow sunburst, gold aura */
+[data-cls="ZERO"]{--bd:5.1s;--sd:5.9s}
+[data-cls="ZERO"] .sp-aura{inset:0;background:radial-gradient(ellipse 72% 52% at 50% 42%,rgba(232,193,90,.30),transparent 68%);mix-blend-mode:screen;animation:spAura 4.4s ease-in-out infinite alternate}
+@keyframes spAura{from{opacity:.35;transform:scale(.96)}to{opacity:1;transform:scale(1.05)}}
+[data-cls="ZERO"] .sp-visor{left:28.5%;top:27.8%;width:43%;height:16.5%;border-radius:14px;background:radial-gradient(ellipse at center,rgba(216,255,106,.75),rgba(200,255,30,.22) 58%,transparent 78%);filter:blur(3px);animation:spCircuit 2.3s ease-in-out infinite}
+@keyframes spCircuit{0%,100%{opacity:.5}18%{opacity:1}30%{opacity:.62}52%{opacity:.95}68%{opacity:.55}}
+[data-cls="ZERO"] .sp-emblem{left:50%;top:85%;width:35%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(200,255,30,.55) 0 4deg,transparent 4deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 0 52%,transparent 72%);mask-image:radial-gradient(circle,#000 0 52%,transparent 72%);mix-blend-mode:screen;animation:spSun 26s linear infinite}
+@keyframes spSun{to{transform:rotate(360deg)}}
+/* wake on touch / hover: visor flares, specimen leans in */
+.spec-stage.wake .sp-visor{opacity:1}
+@media(hover:hover){
+  .plate-cell:hover .spec-stage,.pass-card:hover .spec-stage{box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px rgba(200,255,30,.5)}
+  .plate-cell:hover img,.pass-card:hover img{transform:none;box-shadow:none}
+  .spec-stage:hover .sp-visor{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .spec-stage{transition:none}
+  .spec-stage>img,.spec-stage .sp{animation:none!important}
+}
