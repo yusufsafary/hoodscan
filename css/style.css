@@ -451,3 +451,19 @@ td.rank{font-weight:700;color:var(--lime)}
   .hero{background:linear-gradient(180deg,rgba(7,18,12,.55),rgba(7,18,12,.85) 70%,#07120c),url('../img/hero-bg.webp') 82% top/auto 430px no-repeat}
   .page-head{background:linear-gradient(180deg,rgba(7,18,12,.55),rgba(7,18,12,.88) 72%,#07120c),url('../img/hero-bg.webp') 82% top/auto 380px no-repeat}
 }
+
+/* directory table: clean holder cards on mobile */
+@media(max-width:640px){
+  .tbl-wrap:has(.dir-table){border:none;background:transparent;overflow:visible}
+  .dir-table,.dir-table tbody{display:block;width:100%;min-width:0}
+  .dir-table thead{display:none}
+  .dir-table tr{display:grid;grid-template-columns:40px 1fr auto;grid-template-areas:"rank wallet count" "rank ids chat";column-gap:12px;row-gap:8px;align-items:center;background:var(--ink2);border:1px solid rgba(233,229,211,.12);border-radius:16px;padding:16px;margin-bottom:12px}
+  .dir-table td{border:none;padding:0}
+  .dir-table td:nth-child(1){grid-area:rank;font-size:20px;font-weight:700;color:var(--lime);text-align:center;font-family:'Space Grotesk',sans-serif}
+  .dir-table td:nth-child(2){grid-area:wallet;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dir-table td:nth-child(3){grid-area:count;font-size:18px;font-weight:700;text-align:right}
+  .dir-table td:nth-child(3):after{content:" tokens";font-size:10.5px;color:var(--faint);letter-spacing:.08em}
+  .dir-table td:nth-child(4){grid-area:ids;font-size:12px;color:var(--mut);line-height:1.7;word-break:break-word}
+  .dir-table td:nth-child(5){grid-area:chat}
+  .dir-table .chatbtn{padding:11px 18px;border-radius:999px;font-size:12.5px}
+}
