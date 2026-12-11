@@ -92,8 +92,8 @@
     });
     var bh0 = document.getElementById("b-holders");
     var bt0 = document.getElementById("b-transfers");
-    if (bh0 && totH) bh0.textContent = fmt(totH);
-    if (bt0 && totT) bt0.textContent = fmt(totT);
+    if (bh0 && totH) countUp(bh0, totH);
+    if (bt0 && totT) countUp(bt0, totT);
     if (noteEl) noteEl.textContent = "Supply and holder counts come from a daily census, last taken " + SNAP.date + ". A fresh census is entered once a day.";
   }
 
@@ -197,6 +197,24 @@
   }
   scanStep();
 
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function countUp(el, target) {
+    if (reducedMotion || !("IntersectionObserver" in window)) { el.textContent = fmt(target); return; }
+    var done = false;
+    new IntersectionObserver(function (es, io) {
+      if (!es[0].isIntersecting || done) return;
+      done = true; io.disconnect();
+      var t0 = null;
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / 900);
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(Math.round(target * e));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }, { threshold: 0.4 }).observe(el);
+  }
   /* board tools: search filter and sorting by live readings */
   var searchEl = document.getElementById("board-search");
   function applyFilter() {
@@ -222,7 +240,22 @@
         if (vb == null) return -1;
         return vb - va;
       });
+      var before = {};
+      if (!reducedMotion) reg.forEach(function (c) { before[c.id] = rows[c.id].getBoundingClientRect().top; });
       sorted.forEach(function (c) { bodyEl.appendChild(rows[c.id]); });
+      if (!reducedMotion) sorted.forEach(function (c, i) {
+        var row = rows[c.id];
+        var dy = before[c.id] - row.getBoundingClientRect().top;
+        if (!dy) return;
+        row.classList.add("flip");
+        row.style.transform = "translateY(" + dy + "px)";
+        requestAnimationFrame(function () {
+          row.classList.remove("flip");
+          row.style.transitionDelay = Math.min(i * 12, 180) + "ms";
+          row.style.transform = "";
+          setTimeout(function () { row.style.transitionDelay = ""; }, 520);
+        });
+      });
     });
   });
 
@@ -232,9 +265,10 @@
     HoodScan.latestActivity(live.contract, 12).then(function (rowsIn) {
       feedEl.innerHTML = "";
       if (!rowsIn.length) { feedEl.innerHTML = '<p class="empty-note">No transfers found in a recent window.</p>'; return; }
-      rowsIn.forEach(function (r) {
+      rowsIn.forEach(function (r, i) {
         var d = document.createElement("div");
         d.className = "frow";
+        d.style.animationDelay = (i * 45) + "ms";
         d.innerHTML = '<span class="kind"></span><span class="route"></span><span class="blk-n"></span>';
         var k = d.querySelector(".kind");
         k.textContent = r.kind;
