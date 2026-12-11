@@ -51,7 +51,7 @@
     document.getElementById("dir-note").textContent =
       "Daily census of " + DIR.date + ". " + fmt(DIR.holders.length) + " wallets hold StonkBrokers, ordered by holdings. A fresh census is entered once a day.";
     body.innerHTML = "";
-    DIR.holders.forEach(function (h, i) {
+    var shown=0; function renderMore(){ DIR.holders.slice(shown,shown+60).forEach(function (h, j) { var i=shown+j;
       var tr = document.createElement("tr");
       var ids = h.ids.slice(0, 6).map(function (x) { return "#" + x; }).join(" ");
       if (h.ids.length > 6) ids += " +" + (h.ids.length - 6);
@@ -67,7 +67,11 @@
       a.textContent = "Chat";
       tr.children[4].appendChild(a);
       body.appendChild(tr);
-    });
+    }); shown=Math.min(shown+60,DIR.holders.length);
+    var old=document.getElementById("dir-more"); if(old)old.remove();
+    if(shown<DIR.holders.length){var b=document.createElement("button");b.id="dir-more";b.className="btn dir-more";b.textContent="Show more holders ("+shown+" of "+DIR.holders.length+")";b.onclick=renderMore;body.parentNode.parentNode.appendChild(b);}
+    }
+    renderMore();
     return;
   }
 
